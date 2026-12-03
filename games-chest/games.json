@@ -2,9 +2,9 @@
   {
     "id": "sudoku",
     "url": "https://rsudoku.pl/",
+    "icon": "sudoku-logo.svg",
     "pl": "Sudoku",
-    "en": "Sudoku",
-    "icon": "sudoku-logo.svg"
+    "en": "Sudoku"
   },
   {
     "id": "domino",
@@ -29,10 +29,10 @@
   },
   {
     "id": "piec-w-rzedzie",
-    "url": "https://gomoku.walczynskir.chatgpt.site/",
+    "url": "https://gomoku.games-chest.com/",
+    "icon": "gomoku-icon.png",
     "pl": "Gomoku",
-    "en": "Gomoku",
-    "icon": "gomoku-icon.png"
+    "en": "Gomoku"
   },
   {
     "id": "kierki",
@@ -63,5 +63,20 @@
     "hi": "पान — पोलिश ताश का खेल",
     "zh-Hans": "潘 — 波兰纸牌游戏",
     "icon": "pan-icon.png"
+  },
+  {
+    "id": "tysiac",
+    "url": "https://thousand.games-chest.com/",
+    "pl": "Tysiąc",
+    "en": "Thousand",
+    "es": "Mil",
+    "de": "Tausend",
+    "fr": "Mille",
+    "it": "Mille",
+    "uk": "Тисяча",
+    "ar": "الألف",
+    "hi": "हज़ार",
+    "zh-Hans": "一千分",
+    "icon": "tysiac-icon.svg"
   }
 ]
