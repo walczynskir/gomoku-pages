@@ -29,7 +29,9 @@
   const themes = [...basic, ...rewards];
   const sameDeviceTouch = matchMedia('(any-pointer: coarse)');
   const board = $('board');
-  const size = $('size');
+  const restartDialog = $('restart');
+  const boardSizeOptions = $('board-size-options');
+  const boardSizeChoice = restartDialog.querySelector('form').elements['board-size'];
   const difficulty = $('difficulty');
   const starterRule = $('starter-rule');
   const playerMarkSelect = $('player-mark');
@@ -99,6 +101,7 @@
   };
   const savedGame = read('game');
   const restored = restore(savedGame?.size, savedGame?.moves, savedGame?.starter, savedGame?.sliding, savedGame?.slidingMoves);
+  if (restored && !sizes.includes(savedPrefs?.size)) prefs.size = restored.size;
   const newId = () => globalThis.crypto.randomUUID?.() ??
     Array.from(globalThis.crypto.getRandomValues(new Uint32Array(4)), value => value.toString(16)).join('-');
   let playerMark = restored ? (savedGame.playerMark === 'O' ? 'O' : 'X') : prefs.playerMark;
@@ -281,7 +284,6 @@
     $('contrast').setAttribute('aria-pressed', prefs.contrast);
     $('large').checked = prefs.large;
     $('language').value = prefs.language;
-    size.value = prefs.size;
     difficulty.value = prefs.difficulty;
     starterRule.value = prefs.starterRule;
     playerMarkSelect.value = prefs.playerMark;
@@ -293,6 +295,8 @@
     const newGameLabel = prefs.language === 'pl' ? 'Nowa gra' : t('New game');
     $('new-game').querySelector('.toolbar-label').textContent = newGameLabel;
     $('new-game').setAttribute('aria-label', newGameLabel);
+    $('restart-title').textContent = newGameLabel;
+    restartDialog.querySelector('button[value="start"]').textContent = newGameLabel;
     renderSettings();
     renderBackup();
     renderThemeMenu();
@@ -612,7 +616,7 @@
   }
 
   function scheduleComputer() {
-    if (!computerTurn() || computerTimer !== null || computerWorker || $('restart').open) return;
+    if (!computerTurn() || computerTimer !== null || computerWorker || restartDialog.open) return;
     computerTimer = setTimeout(() => {
       computerTimer = null;
       const position = game;
@@ -679,7 +683,7 @@
     scheduleComputer();
   }
 
-  function start() {
+  function start(size = prefs.size) {
     stopComputer();
     session.outcome = replacementOutcome(session);
     rememberLoser();
@@ -693,7 +697,7 @@
     const playerStarts = prefs.starterRule === 'alternate'
       ? (session.started ? previousStarter === 'computer' : previousStarter === 'player')
       : lastLoserSide !== 'computer';
-    const next = create(prefs.size, playerStarts ? prefs.playerMark : otherMark(prefs.playerMark), prefs.sliding);
+    const next = create(size, playerStarts ? prefs.playerMark : otherMark(prefs.playerMark), prefs.sliding);
     const nextId = newId();
     const snapshot = {
       id: nextId, size: next.size, sliding: next.sliding, starter: next.starter, moves: [],
@@ -704,6 +708,10 @@
       renderBoard();
       scheduleComputer();
       return;
+    }
+    if (prefs.size !== size) {
+      prefs.size = size;
+      save('prefs', prefs);
     }
     level = prefs.difficulty;
     previousLoserSide = lastLoserSide;
@@ -724,15 +732,23 @@
   document.querySelector('#game-picker-button').addEventListener('game-picker-label-change', fitToolbar);
   function fitToolbar() {
     const toolbar = document.querySelector('.game-toolbar');
-    toolbar.classList.remove('toolbar-compact', 'toolbar-icons', 'toolbar-new-icon', 'toolbar-picker-icon', 'toolbar-overflow');
+    toolbar.classList.remove('toolbar-compact', 'toolbar-icons', 'toolbar-new-icon', 'toolbar-picker-icon', 'toolbar-tight', 'toolbar-overflow');
     const style = getComputedStyle(toolbar);
     const available = toolbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    const required = () => Math.ceil($('new-game').getBoundingClientRect().width +
-      toolbar.querySelector('.game-tools').getBoundingClientRect().width + 8);
+    const tools = toolbar.querySelector('.game-tools');
+    const newGameControls = toolbar.querySelector('.new-game-controls');
+    const required = () => Math.ceil(newGameControls.getBoundingClientRect().width +
+      tools.getBoundingClientRect().width + parseFloat(style.columnGap));
     if (required() > available) toolbar.classList.add('toolbar-compact');
     if (required() > available) toolbar.classList.add('toolbar-icons');
     if (required() > available) toolbar.classList.add('toolbar-new-icon');
     if (required() > available) toolbar.classList.add('toolbar-picker-icon');
+    if (required() > available) {
+      toolbar.classList.add('toolbar-tight');
+      const toolsCount = [...tools.querySelectorAll('button')].filter(button => button.getClientRects().length).length;
+      const gaps = parseFloat(style.columnGap) + (toolsCount - 1) * parseFloat(getComputedStyle(tools).columnGap);
+      toolbar.style.setProperty('--toolbar-control-width', Math.max(30, Math.floor((available - gaps) / (toolsCount + 2))) + 'px');
+    }
     if (required() > available) toolbar.classList.add('toolbar-overflow');
   }
 
@@ -771,10 +787,6 @@
       chooseTheme(theme.value);
     }
   };
-  size.onchange = () => {
-    prefs.size = Number(size.value);
-    save('prefs', prefs);
-  };
   difficulty.onchange = () => {
     prefs.difficulty = difficulty.value;
     save('prefs', prefs);
@@ -805,7 +817,7 @@
   };
   undoButton.onclick = () => navigateHistory(true);
   redoButton.onclick = () => navigateHistory(false);
-  for (const option of ['size', 'difficulty', 'starter-rule', 'player-mark', 'mark-colors', 'show-history', 'sliding']) {
+  for (const option of ['difficulty', 'starter-rule', 'player-mark', 'mark-colors', 'show-history', 'sliding']) {
     const info = $(option + '-info');
     const description = $(option + '-description');
     info.onclick = () => {
@@ -822,29 +834,40 @@
   };
   $('settings-retry').onclick = () => {
     if (save('prefs', prefs)) {
-      $('size').focus();
+      difficulty.focus();
     }
   };
   $('help-button').onclick = () => $('help').showModal();
-  function requestNewGame() {
-    if (session.started && !game.result) {
-      if ($('restart').open) return;
-      restartGameId = gameId;
-      stopComputer();
-      $('restart-message').textContent = t(session.outcome ? 'restartRecorded' : 'restartLoss');
-      $('restart').returnValue = '';
-      $('restart').showModal();
-    } else {
+  function requestNewGame(chooseSize = false) {
+    if (restartDialog.open) return;
+    const confirmReplacement = session.started && !game.result;
+    if (!chooseSize && !confirmReplacement) {
       start();
+      return;
     }
+    restartGameId = gameId;
+    boardSizeOptions.hidden = !chooseSize;
+    boardSizeChoice.value = String(prefs.size);
+    const warning = $('restart-message');
+    warning.hidden = !confirmReplacement;
+    warning.textContent = confirmReplacement ? t(session.outcome ? 'restartRecorded' : 'restartLoss') : '';
+    stopComputer();
+    restartDialog.returnValue = '';
+    restartDialog.showModal();
+    if (chooseSize) boardSizeOptions.querySelector(':checked').focus();
   }
-  $('new-game').onclick = requestNewGame;
-  $('restart').onclose = () => {
-    const confirmed = $('restart').returnValue === 'start';
+  $('new-game').onclick = () => requestNewGame();
+  $('new-size').onclick = () => requestNewGame(true);
+  for (const button of restartDialog.querySelectorAll('button[type="button"]')) {
+    button.onclick = () => restartDialog.close();
+  }
+  restartDialog.onclose = () => {
+    const confirmed = restartDialog.returnValue === 'start';
     const expectedId = restartGameId;
     restartGameId = null;
-    $('restart').returnValue = '';
-    if (confirmed && expectedId === gameId) start();
+    restartDialog.returnValue = '';
+    const size = boardSizeOptions.hidden ? prefs.size : Number(boardSizeChoice.value);
+    if (confirmed && expectedId === gameId && sizes.includes(size)) start(size);
     else scheduleComputer();
   };
   confirmMove.onclick = () => {
