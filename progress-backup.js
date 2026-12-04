@@ -11,7 +11,8 @@
  const id=v=>typeof v==='string'&&v.length>0&&v.length<=256;
  const list=v=>Array.isArray(v)&&v.every(id)&&new Set(v).size===v.length;
  const subset=(small,large)=>{const set=new Set(large);return small.every(i=>set.has(i));};
- const validResults=v=>object(v)&&Object.entries(v).every(([key,r])=>id(key)&&exact(r,['outcome','reason'])&&
+ const validResults=v=>object(v)&&Object.entries(v).every(([key,r])=>id(key)&&
+  (exact(r,['outcome','reason'])||(exact(r,['outcome','reason','difficulty'])&&scoring.validDifficulty(r.difficulty)))&&
   ['win','loss','draw','unknown'].includes(r.outcome)&&['natural','replaced','legacy'].includes(r.reason)&&
   (r.reason!=='replaced'||r.outcome==='loss')&&(r.outcome!=='unknown'||r.reason==='legacy'));
  function validAchievements(v){
@@ -48,8 +49,11 @@
   const leftUnlock=capture(current.results,a,current.unlockedThemes).unlockedThemes;
   const rightUnlock=capture(right.results,b,right.unlockedThemes).unlockedThemes;
   const merged=capture(results,achievements,[...leftUnlock,...rightUnlock]);
-  const conflicts=Object.entries(right.results).filter(([key,r])=>Object.hasOwn(current.results,key)&&
-   (r.outcome!==current.results[key].outcome||r.reason!==current.results[key].reason)).length;
+  const conflicts=Object.entries(right.results).filter(([key,r])=>{
+   const local=current.results[key];
+   return local&&(r.outcome!==local.outcome||r.reason!==local.reason||
+    (r.difficulty&&local.difficulty&&r.difficulty!==local.difficulty));
+  }).length;
   return {...merged,conflicts};
  }
  function summary(v){

@@ -4,7 +4,7 @@
   const { sizes, create, play, restore } = FiveEngine;
   const { levels, chooseMove } = FiveComputer;
   const { restoreProgress, rewardProgress, recordResult, serializeProgress } = FiveAchievements;
-  const { restoreResults, restoreSession, naturalOutcome, replacementOutcome } = FiveResults;
+  const { restoreResults, restoreSession, naturalOutcome, replacementOutcome, difficultyTotals } = FiveResults;
   const { languages, catalog, addLanguages } = DominoI18n;
   const keys = {
     game: 'piec-w-rzedzie-game-v1',
@@ -494,18 +494,56 @@
     return t(computerTurn() ? 'thinking' : 'playerTurn', { mark: playerMark });
   }
 
-  const currentStatistics = () => FiveProgressBackup.summary(currentProgress());
+  const statisticKeys = ['finished', 'wins', 'losses', 'draws'];
+  const currentStatistics = () => {
+    const progress = currentProgress();
+    return { ...FiveProgressBackup.summary(progress), ...difficultyTotals(progress.results) };
+  };
   const statisticsReset = createStatisticsReset('gomoku-statistics-baseline-v1', '#progress-dialog',
     currentStatistics, renderProgress);
+
+  function renderLevelStatistics(totals) {
+    const number = new Intl.NumberFormat(prefs.language);
+    const older = statisticKeys.map(key => totals[key]);
+    const rows = [];
+    for (const level of levels) {
+      const counts = statisticKeys.map(key => {
+        const stat = `${level}:${key}`;
+        return statisticsReset.count(stat, totals[stat]);
+      });
+      rows.push([t(level), counts]);
+      counts.forEach((value, index) => { older[index] = Math.max(0, older[index] - value); });
+    }
+    if (older.some(Boolean)) rows.push([t('unrecordedDifficulty'), older]);
+
+    const body = $('progress-level-results');
+    body.replaceChildren();
+    for (const [label, [finished, ...outcomes]] of rows) {
+      const row = body.insertRow();
+      const heading = document.createElement('th');
+      const completed = document.createElement('small');
+      heading.scope = 'row';
+      completed.textContent = t('levelFinished', { count: number.format(finished) });
+      completed.setAttribute('aria-label', backupExtra()[0] + ' ' + number.format(finished));
+      heading.append(label, completed);
+      row.append(heading);
+      for (const value of outcomes) row.insertCell().textContent = number.format(value);
+    }
+  }
 
   function renderProgress() {
     const next = rewards.find(entry => !available(entry));
     const reward = next && { name: t(next[1]), count: rewardProgress(achievements, next[2]).count,
       goal: next[2].goal, wins: next[2].metric === 'wins' };
     GamesChestProgressBar(prefs.language, statisticsReset.count('wins', achievements.wins.size), reward, () => {
-      const totals = currentStatistics();
+      const snapshot = currentStatistics();
+      const totals = Object.fromEntries(statisticKeys.map(key => [key, statisticsReset.count(key, snapshot[key])]));
       const copy = backupCopy();
-      return [[null, statisticsReset.count('finished', totals.finished)], [copy[9], statisticsReset.count('wins', totals.wins)], [copy[10], statisticsReset.count('losses', totals.losses)], [backupExtra()[1], statisticsReset.count('draws', totals.draws)]];
+      renderLevelStatistics({ ...snapshot, ...totals });
+      $('progress-level-wins').setAttribute('aria-label', copy[9]);
+      $('progress-level-losses').setAttribute('aria-label', copy[10]);
+      $('progress-level-draws').setAttribute('aria-label', backupExtra()[1]);
+      return [[null, totals.finished], [copy[9], totals.wins], [copy[10], totals.losses], [backupExtra()[1], totals.draws]];
     });
   }
 
@@ -660,7 +698,7 @@
 
   function updatePosition(next) {
     game = next;
-    session.outcome ??= naturalOutcome(game, playerMark);
+    session.outcome ??= naturalOutcome(game, playerMark, level);
     rememberLoser();
     if (game.shift?.some(Boolean) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const [dr, dc] = game.shift;
@@ -680,7 +718,7 @@
 
   function start(size = prefs.size) {
     stopComputer();
-    session.outcome = replacementOutcome(session);
+    session.outcome = replacementOutcome(session, level);
     rememberLoser();
     // Persist a recoverable outcome before replacing the current game. A retry uses the same ID.
     if (!saveGame() || !recordFinished()) {

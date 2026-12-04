@@ -264,3 +264,17 @@ html[data-illustration] :is(#status, #selection, #storage-message) {
   html[data-illustration] .game { padding-block-start: .35rem }
   html[data-illustration] .game::before { display: none }
 }
+
+.progress-levels { margin-block-start: 1em }
+.progress-levels h3 { margin: 0 0 .45em; font-size: 1em }
+.progress-levels table { inline-size: 100%; border-collapse: collapse; font-size: .86em }
+.progress-levels :is(th, td) { padding: .5em .28em; text-align: center; overflow-wrap: anywhere }
+.progress-levels th:first-child { inline-size: 33%; text-align: start }
+.progress-levels thead { background: var(--wash) }
+.progress-levels thead th:not(:first-child) { white-space: nowrap; padding-inline: .2em }
+.progress-levels tbody tr { border-block-end: 1px solid var(--line) }
+.progress-levels tbody small { display: block; margin-block-start: .15em; font-size: .8em; font-weight: normal }
+@media (max-width: 430px) {
+  #progress-dialog #progress-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8em }
+  #progress-dialog #progress-metrics .stat { font-size: .88em }
+}
