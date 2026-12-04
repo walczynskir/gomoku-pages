@@ -674,12 +674,7 @@
     if (saveGame()) recordFinished();
     renderBoard();
     const victory = Boolean(game.line.length && (!level || game.result === playerMark));
-    GameVictory(victory, resultLabel());
-    if (victory) {
-      if (document.fullscreenElement) {
-        document.fullscreenElement.append(document.querySelector('.shared-victory'));
-      }
-    }
+    GameVictory(victory, resultLabel(), board);
     scheduleComputer();
   }
 
