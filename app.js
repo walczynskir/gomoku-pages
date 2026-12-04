@@ -653,6 +653,8 @@
     computerWorker = null;
   }
 
+  document.addEventListener('gc-welcome-open', stopComputer);
+  document.addEventListener('gc-welcome-close', scheduleComputer);
   function scheduleComputer() {
     if (!computerTurn() || computerTimer !== null || computerWorker || restartDialog.open) return;
     computerTimer = setTimeout(() => {
