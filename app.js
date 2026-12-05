@@ -300,7 +300,6 @@
     renderSettings();
     renderBackup();
     renderThemeMenu();
-    if ($('gallery').open) renderGallery();
     renderFullscreen();
     renderBoard();
   }
@@ -357,57 +356,27 @@
     return thumbnail;
   }
 
-  function renderGallery() {
-    const renderTile = entry => {
-      const [id, label, reward] = entry;
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      const name = document.createElement('strong');
-      const unlocked = available(entry);
-      const active = prefs.theme === id;
-
-      name.textContent = t(label);
-      button.type = 'button';
-      button.append(createThumbnail(id), name);
-      button.setAttribute('aria-pressed', active);
-      if (!unlocked) button.setAttribute('aria-disabled', 'true');
-      if (active || reward) {
-        const details = document.createElement('small');
-        details.className = 'theme-details';
-        const status = document.createElement('span');
-        status.textContent = t(active ? 'activeTheme' : unlocked ? 'unlockedTheme' : 'lockedTheme');
-        details.append(status);
-        if (reward) {
-          const { count, carry } = rewardProgress(achievements, reward);
-          const progressText = document.createElement('span');
-          progressText.textContent = t(reward.metric === 'wins' ? 'winProgress' : 'progress', { count, goal: reward.goal });
-          const indicator = document.createElement('progress');
-          indicator.max = reward.goal;
-          indicator.value = count;
-          indicator.setAttribute('aria-hidden', 'true');
-          details.append(progressText, indicator);
-          if (carry && count < reward.goal) {
-            const previous = document.createElement('span');
-            previous.textContent = carry >= reward.legacyGoal
-              ? t('legacyUnlocked')
-              : t('legacyProgress', { count: carry, goal: reward.legacyGoal });
-            details.append(previous);
+  function openGallery() {
+    stopComputer();
+    GamesChestThemeGallery.open($('gallery'), {
+      entries: themes.map(entry => {
+        const [id, label, reward] = entry;
+        const progress = reward && rewardProgress(achievements, reward);
+        return {
+          id, label: t(label), available: available(entry),
+          reward: reward && {
+            goal: reward.goal, count: progress.count,
+            description: t(reward.metric === 'wins' ? 'winProgress' : 'progress', { count: progress.count, goal: reward.goal }),
+            extra: progress.carry && progress.count < reward.goal
+              ? progress.carry >= reward.legacyGoal ? t('legacyUnlocked') : t('legacyProgress', { count: progress.carry, goal: reward.legacyGoal })
+              : undefined
           }
-        }
-        button.append(details);
-      }
-      if (unlocked) {
-        button.onclick = () => {
-          $('gallery').close();
-          chooseTheme(id);
-          theme.focus();
         };
-      }
-      item.append(button);
-      return item;
-    };
-    $('gallery-ordinary').replaceChildren(...basic.map(renderTile));
-    $('gallery-rewards').replaceChildren(...rewards.map(renderTile));
+      }),
+      featured: featured.map(([id]) => id), current: prefs.theme, trigger: theme,
+      preview: ({ id }) => createThumbnail(id),
+      choose: chooseTheme, onClose: scheduleComputer
+    });
   }
 
   function chooseTheme(id) {
@@ -656,7 +625,7 @@
   document.addEventListener('gc-welcome-open', stopComputer);
   document.addEventListener('gc-welcome-close', scheduleComputer);
   function scheduleComputer() {
-    if (!computerTurn() || computerTimer !== null || computerWorker || restartDialog.open) return;
+    if (!computerTurn() || computerTimer !== null || computerWorker || restartDialog.open || $('gallery').open) return;
     computerTimer = setTimeout(() => {
       computerTimer = null;
       const position = game;
@@ -816,8 +785,7 @@
   theme.onchange = () => {
     if (theme.value === 'more') {
       theme.value = prefs.theme;
-      renderGallery();
-      $('gallery').showModal();
+      openGallery();
     } else {
       chooseTheme(theme.value);
     }
