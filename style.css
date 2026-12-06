@@ -125,7 +125,7 @@ body.game-expanded { overflow: hidden }
   header { flex-wrap: wrap }
   .header-controls { display: contents }
   .preferences { width: 100% }
-  .preferences select { width: 50%; min-width: 0 }
+  .preferences :is(select, .gc-theme-trigger) { width: 50%; min-width: 0 }
   #help-button, #new-game { font-size: .88em }
 }
 @media (max-width: 350px) {
@@ -145,7 +145,7 @@ body.game-expanded { overflow: hidden }
   header { flex-wrap: nowrap }
   .header-controls { display: flex }
   .preferences { width: auto }
-  .preferences select { width: auto; max-width: 10rem }
+  .preferences :is(select, .gc-theme-trigger) { width: auto; max-width: 10rem }
   main:not(.game-fullscreen) .game {
     grid-template-columns: minmax(0, min(52%, max(12rem, calc(100dvh - 8.75rem)))) minmax(0, 1fr);
   }

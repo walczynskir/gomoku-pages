@@ -294,7 +294,7 @@
     restartDialog.querySelector('button[value="start"]').textContent = newGameLabel;
     renderSettings();
     renderBackup();
-    renderThemeMenu();
+    updateThemeTrigger(themeLabel(prefs.theme), t('Appearance'));
     renderFullscreen();
     renderBoard();
   }
@@ -307,19 +307,6 @@
     }
   } catch {
     // Some browsers block stylesheet inspection for file URLs. Serve dist over HTTP for previews.
-  }
-
-  function renderThemeMenu() {
-    const options = featured.map(([id]) => new Option(themeLabel(id), id));
-    const current = themes.find(([id]) => id === prefs.theme);
-    if (!featured.includes(current)) {
-      const active = new Option(themeLabel(current[0]), current[0]);
-      // Show a selection from the gallery in the closed control without expanding the short list.
-      active.hidden = true;
-      options.push(active);
-    }
-    theme.replaceChildren(...options, new Option(t('more'), 'more'));
-    theme.value = prefs.theme;
   }
 
   function createThumbnail(id) {
@@ -777,14 +764,7 @@
     save('prefs', prefs);
     applyPreferences();
   };
-  theme.onchange = () => {
-    if (theme.value === 'more') {
-      theme.value = prefs.theme;
-      openGallery();
-    } else {
-      chooseTheme(theme.value);
-    }
-  };
+  const updateThemeTrigger = GamesChestThemeGallery.mountTrigger(theme, { dialog: $('gallery'), open: openGallery });
   difficulty.onchange = () => {
     prefs.difficulty = difficulty.value;
     save('prefs', prefs);
