@@ -31,7 +31,16 @@
     return { finished: [...finished], wins: [...wins], legacyCompleted, ...(unlockedThemes?.size ? { unlockedThemes: [...unlockedThemes] } : {}) };
   }
 
-  const api = { restoreProgress, rewardProgress, recordResult, serializeProgress };
+  const themeRules = Object.freeze({
+    garden: { goal: 1, metric: 'finished' },
+    tropics: { goal: 1, metric: 'wins' },
+    beach: { goal: 2, metric: 'finished' },
+    'orange-grove': { goal: 3, metric: 'finished' },
+    copper: { goal: 5, metric: 'wins', legacyGoal: 3 },
+    'night-sky': { goal: 10, metric: 'wins', legacyGoal: 10 }
+  });
+
+  const api = { restoreProgress, rewardProgress, recordResult, serializeProgress, themeRules };
   if (typeof module !== 'undefined') module.exports = api;
   else root.FiveAchievements = api;
 })(globalThis);

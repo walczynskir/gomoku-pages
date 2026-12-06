@@ -4,8 +4,7 @@
  const api=factory(node?require('./results.js'):root.FiveResults,node?require('./achievements.js'):root.FiveAchievements);
  if(node)module.exports=api;else root.FiveProgressBackup=api;
 })(globalThis,(scoring,awards)=>{
- const rewardIds=['orange-grove','copper','night-sky'];
- const rules=[{goal:3,metric:'finished'},{goal:5,metric:'wins',legacyGoal:3},{goal:10,metric:'wins',legacyGoal:10}];
+ const rewardIds=Object.keys(awards.themeRules);
  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const exact=(v,keys)=>object(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
  const id=v=>typeof v==='string'&&v.length>0&&v.length<=256;
@@ -27,7 +26,7 @@
  function capture(results,achievements,unlocked=[]){
   const progress=awards.restoreProgress(awards.serializeProgress(achievements));
   const set=new Set([...unlocked,...(achievements.unlockedThemes??[])]);
-  rewardIds.forEach((i,n)=>{if(awards.rewardProgress(progress,rules[n]).unlocked)set.add(i);});
+  for(const i of rewardIds)if(awards.rewardProgress(progress,awards.themeRules[i]).unlocked)set.add(i);
   const ledger=scoring.restoreResults(results);
   for(const key of progress.finished)if(!Object.hasOwn(ledger,key))ledger[key]={outcome:progress.wins.has(key)?'win':'unknown',reason:'legacy'};
   return {results:ledger,achievements:{finished:[...progress.finished],wins:[...progress.wins],legacyCompleted:progress.legacyCompleted},unlockedThemes:rewardIds.filter(i=>set.has(i))};

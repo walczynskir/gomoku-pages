@@ -162,6 +162,24 @@ body.game-expanded { overflow: hidden }
 }
 
 /* Keep the illustration outside the opaque playing surface. */
+[data-theme="herbal"] {
+  --palette-bg: #dfe9dc;
+  --palette-ink: #20372d;
+  --palette-muted: #4a665a;
+  --palette-accent: #2f5c46;
+  --palette-line: #a7baab;
+  --palette-wash: #c9dbc9;
+  --palette-paper: #eff5e9;
+}
+
+[data-illustration="garden"] { --scene: url("garden.webp"); }
+[data-illustration="tropics"] { --scene: url("tropics.webp"); }
+[data-illustration="beach"] { --scene: url("beach.webp"); }
+:is([data-illustration="garden"], [data-illustration="tropics"], [data-illustration="beach"]) {
+  --scene-portrait: var(--scene);
+  --scene-position: center;
+}
+
 [data-illustration="orange-grove"] {
   --scene: url("orange-grove.webp");
   --scene-portrait: var(--scene);

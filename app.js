@@ -13,18 +13,13 @@
     results: 'piec-w-rzedzie-results-v1',
     profile: 'piec-w-rzedzie-profile-v1'
   };
-  const basic = [
-    ['sage', 'classic'], ['ink', 'Ink & paper'], ['studio', 'Studio'],
-    ['forma', 'Forma'], ['energy', 'Energy'], ['tangerine', 'Tangerine'],
-    ['porcelain', 'Porcelain'], ['ukraine', 'Ukraine']
-  ];
+  const { catalogue } = GamesChestThemeGallery;
+  const localId = id => ({ classic: 'sage', sage: 'herbal', 'starry-sky': 'night-sky' })[id] ?? id;
+  const basic = catalogue.standardIds.map(id => [localId(id), id]);
   const featured = basic.slice(0, 4);
-  const rewards = [
-    ['orange-grove', 'orangeGrove', { goal: 3, metric: 'finished' }],
-    ['copper', 'copperPatina', { goal: 5, metric: 'wins', legacyGoal: 3 }],
-    ['night-sky', 'Night sky', { goal: 10, metric: 'wins', legacyGoal: 10 }]
-  ].sort((a, b) => a[2].goal - b[2].goal);
-  const paletteOf = id => id === 'orange-grove' ? 'tangerine' : id;
+  const rewards = catalogue.scenicIds.map(id => [localId(id), id, FiveAchievements.themeRules[localId(id)]]);
+  const paletteOf = id => ({ garden: 'sage', 'orange-grove': 'tangerine', navy: 'night-sky' })[id] ?? id;
+  const themeLabel = id => catalogue.name(themes.find(entry => entry[0] === id)?.[1] ?? id);
   const illustrated = id => rewards.some(([reward]) => reward === id);
   const themes = [...basic, ...rewards];
   const sameDeviceTouch = matchMedia('(any-pointer: coarse)');
@@ -182,7 +177,7 @@
     $('backup-confirm-scope').textContent = copy[6];
     $('backup-config').textContent = extra[4] + ': ' + extra[5] + '. ' +
       backupCandidate.preferences.language + ' · ' + (themes.find(entry => entry[0] === backupCandidate.preferences.theme)?.[1]
-        ? t(themes.find(entry => entry[0] === backupCandidate.preferences.theme)[1]) : backupCandidate.preferences.theme) + ' · ' +
+        ? themeLabel(backupCandidate.preferences.theme) : backupCandidate.preferences.theme) + ' · ' +
       backupCandidate.preferences.size + '×' + backupCandidate.preferences.size;
     $('backup-summary').textContent = copy[12] + ': ' +
       [[extra[0],'finished'],[copy[9],'wins'],[copy[10],'losses'],[extra[1],'draws'],[copy[11],'unlocked']]
@@ -315,10 +310,10 @@
   }
 
   function renderThemeMenu() {
-    const options = featured.map(([id, label]) => new Option(t(label), id));
+    const options = featured.map(([id]) => new Option(themeLabel(id), id));
     const current = themes.find(([id]) => id === prefs.theme);
     if (!featured.includes(current)) {
-      const active = new Option(t(current[1]), current[0]);
+      const active = new Option(themeLabel(current[0]), current[0]);
       // Show a selection from the gallery in the closed control without expanding the short list.
       active.hidden = true;
       options.push(active);
@@ -363,7 +358,7 @@
         const [id, label, reward] = entry;
         const progress = reward && rewardProgress(achievements, reward);
         return {
-          id, label: t(label), available: available(entry),
+          id, label: catalogue.name(label), available: available(entry),
           reward: reward && {
             goal: reward.goal, count: progress.count,
             description: t(reward.metric === 'wins' ? 'winProgress' : 'progress', { count: progress.count, goal: reward.goal }),
