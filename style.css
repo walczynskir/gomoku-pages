@@ -172,27 +172,27 @@ body.game-expanded { overflow: hidden }
   --palette-paper: #eff5e9;
 }
 
-[data-illustration="garden"] { --scene: url("garden.webp"); }
-[data-illustration="tropics"] { --scene: url("tropics.webp"); }
-[data-illustration="beach"] { --scene: url("beach.webp"); }
+[data-illustration="garden"] { --scene: url("vendor/games-chest-ui/garden.webp"); }
+[data-illustration="tropics"] { --scene: url("vendor/games-chest-ui/tropics.webp"); }
+[data-illustration="beach"] { --scene: url("vendor/games-chest-ui/beach.webp"); }
 :is([data-illustration="garden"], [data-illustration="tropics"], [data-illustration="beach"]) {
   --scene-portrait: var(--scene);
   --scene-position: center;
 }
 
 [data-illustration="orange-grove"] {
-  --scene: url("orange-grove.webp");
+  --scene: url("vendor/games-chest-ui/orange-grove.webp");
   --scene-portrait: var(--scene);
   --scene-position: center 30%;
 }
 [data-illustration="copper"] {
-  --scene: url("copper-table.webp");
-  --scene-portrait: url("copper-portrait.webp");
+  --scene: url("vendor/games-chest-ui/copper-table.webp");
+  --scene-portrait: url("vendor/games-chest-ui/copper-portrait.webp");
   --scene-position: center 9%;
 }
 [data-illustration="night-sky"] {
-  --scene: url("starry-sky.webp");
-  --scene-portrait: url("andromeda-portrait.webp");
+  --scene: url("vendor/games-chest-ui/starry-sky.webp");
+  --scene-portrait: url("vendor/games-chest-ui/andromeda-portrait.webp");
   --scene-position: center 27%;
 }
 html[data-illustration] .game {
