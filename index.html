@@ -19,13 +19,13 @@
 <link rel="stylesheet" href="style.css?v=1.13.0">
 <link rel="stylesheet" href="shared-game.css?v=0.7.0">
 <link rel="stylesheet" href="toolbar.css?v=1.14.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.11.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.12.1">
 <link rel="stylesheet" href="shared-settings.css?v=0.9.0">
 <link rel="stylesheet" href="settings.css?v=0.9.0">
 <link rel="stylesheet" href="shared-victory.css?v=1.8.2">
-<link rel="stylesheet" href="games-chest-menu.css?v=1.8.1">
+<link rel="stylesheet" href="games-chest-menu.css?v=1.14.3">
 <script defer src="games-chest-menu.js?v=1.8.1" data-game="piec-w-rzedzie"></script>
 <script defer src="locales.js"></script>
 <script defer src="i18n.js"></script>
@@ -60,7 +60,8 @@
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.10.8"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.10.9">
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 </head>
 <body>
 <header class="gc-theme-header">
@@ -118,13 +119,13 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.14.2</span>
+    <span id="footer-version" translate="no">v1.14.3</span>
   </div>
 </footer>
 <dialog id="progress-dialog" class="progress-summary" aria-labelledby="progress-title" translate="no">
   <div class="progress-heading">
     <h2 id="progress-title">My progress</h2>
-    <form method="dialog"><button id="progress-close" class="progress-summary-close" aria-label="Close" autofocus>×</button></form>
+    <form method="dialog"><button id="progress-close" class="progress-summary-close gc-dialog-button gc-dialog-close" aria-label="Close" autofocus>×</button></form>
   </div>
   <dl id="progress-metrics"></dl>
   <p id="progress-reward-detail" hidden translate="no"></p>
@@ -144,7 +145,7 @@
 <dialog id="game-picker" aria-labelledby="game-picker-title" translate="no">
   <div class="game-picker-header">
     <h2 id="game-picker-title">Inne gry</h2>
-    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus>×</button></form>
+    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></form>
   </div>
   <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
   <a class="all-games game-picker-link" href="https://games-chest.com/">Wszystkie gry</a>
@@ -152,24 +153,24 @@
 <dialog id="settings" class="shared-settings" aria-labelledby="settings-title" aria-describedby="settings-summary">
   <form method="dialog" class="settings-shell">
     <header class="settings-header">
-      <div class="settings-heading"><h2 id="settings-title" dir="auto" data-t="Settings"></h2><button type="submit" id="settings-dismiss" data-label="Close">×</button></div>
+      <div class="settings-heading"><h2 id="settings-title" dir="auto" data-t="Settings"></h2><button type="submit" id="settings-dismiss" data-label="Close" class="gc-dialog-button gc-dialog-close">×</button></div>
       <p id="settings-summary" class="settings-summary" data-setting="autosave"></p>
     </header>
     <div class="settings-body">
-      <div id="settings-save-error" class="settings-save-error" role="alert" hidden><p data-setting="error"></p><button type="button" id="settings-retry" data-setting="retry"></button></div>
+      <div id="settings-save-error" class="settings-save-error" role="alert" hidden><p data-setting="error"></p><button type="button" id="settings-retry" data-setting="retry" class="gc-dialog-button"></button></div>
       <fieldset class="settings-section"><legend data-setting="rules"></legend>
-<div class="setting-item"><div class="setting-row"><label for="difficulty"><span class="setting-caption"><span data-t="difficulty"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info" id="difficulty-info" aria-expanded="false" aria-controls="difficulty-description" data-option="difficulty">ⓘ</button></div><select id="difficulty"><option value="easy" data-t="easy"></option><option value="medium" data-t="medium"></option><option value="hard" data-t="hard"></option></select><div id="difficulty-description" class="setting-description" hidden><p data-t="difficultyInfo"></p><ul><li data-t="easyInfo"></li><li data-t="mediumInfo"></li><li data-t="hardInfo"></li></ul></div></div>
-<div class="setting-item"><div class="setting-row"><label for="starter-rule"><span class="setting-caption"><span data-t="starterRule"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info" id="starter-rule-info" aria-expanded="false" aria-controls="starter-rule-description" data-option="starterRule">ⓘ</button></div><select id="starter-rule"><option value="loser" data-t="lastLoser"></option><option value="alternate" data-t="alternateStarter"></option></select><p id="starter-rule-description" class="setting-description" hidden data-t="starterRuleInfo"></p></div>
-<div class="setting-item"><div class="setting-row"><label for="player-mark"><span class="setting-caption"><span data-t="playerMark"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info" id="player-mark-info" aria-expanded="false" aria-controls="player-mark-description" data-option="playerMark">ⓘ</button></div><select id="player-mark"><option value="X" data-t="markX">X</option><option value="O" data-t="markO">O</option></select><p id="player-mark-description" class="setting-description" hidden data-t="playerMarkInfo"></p></div>
-<div class="setting-item"><div class="setting-row"><label><input id="sliding" type="checkbox"><span class="setting-caption"><span data-t="sliding"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info" id="sliding-info" aria-expanded="false" aria-controls="sliding-description" data-option="sliding">ⓘ</button></div><p id="sliding-description" class="setting-description" hidden data-t="slidingInfo"></p></div>
+<div class="setting-item"><div class="setting-row"><label for="difficulty"><span class="setting-caption"><span data-t="difficulty"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="difficulty-info" aria-expanded="false" aria-controls="difficulty-description" data-option="difficulty">ⓘ</button></div><select id="difficulty"><option value="easy" data-t="easy"></option><option value="medium" data-t="medium"></option><option value="hard" data-t="hard"></option></select><div id="difficulty-description" class="setting-description" hidden><p data-t="difficultyInfo"></p><ul><li data-t="easyInfo"></li><li data-t="mediumInfo"></li><li data-t="hardInfo"></li></ul></div></div>
+<div class="setting-item"><div class="setting-row"><label for="starter-rule"><span class="setting-caption"><span data-t="starterRule"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="starter-rule-info" aria-expanded="false" aria-controls="starter-rule-description" data-option="starterRule">ⓘ</button></div><select id="starter-rule"><option value="loser" data-t="lastLoser"></option><option value="alternate" data-t="alternateStarter"></option></select><p id="starter-rule-description" class="setting-description" hidden data-t="starterRuleInfo"></p></div>
+<div class="setting-item"><div class="setting-row"><label for="player-mark"><span class="setting-caption"><span data-t="playerMark"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="player-mark-info" aria-expanded="false" aria-controls="player-mark-description" data-option="playerMark">ⓘ</button></div><select id="player-mark"><option value="X" data-t="markX">X</option><option value="O" data-t="markO">O</option></select><p id="player-mark-description" class="setting-description" hidden data-t="playerMarkInfo"></p></div>
+<div class="setting-item"><div class="setting-row"><label><input id="sliding" type="checkbox"><span class="setting-caption"><span data-t="sliding"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="sliding-info" aria-expanded="false" aria-controls="sliding-description" data-option="sliding">ⓘ</button></div><p id="sliding-description" class="setting-description" hidden data-t="slidingInfo"></p></div>
       </fieldset>
       <fieldset class="settings-section"><legend data-setting="display"></legend>
-<div class="setting-item"><div class="setting-row"><label><input id="mark-colors" type="checkbox"><span class="setting-caption"><span data-t="markColors"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info" id="mark-colors-info" aria-expanded="false" aria-controls="mark-colors-description" data-option="markColors">ⓘ</button></div><p id="mark-colors-description" class="setting-description" hidden data-t="markColorsInfo"></p></div>
-<div class="setting-item"><div class="setting-row"><label><input id="show-history" type="checkbox"><span class="setting-caption"><span data-t="historyOption"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info" id="show-history-info" aria-expanded="false" aria-controls="show-history-description" data-option="historyOption">ⓘ</button></div><p id="show-history-description" class="setting-description" hidden data-t="historyInfo"></p></div>
+<div class="setting-item"><div class="setting-row"><label><input id="mark-colors" type="checkbox"><span class="setting-caption"><span data-t="markColors"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="mark-colors-info" aria-expanded="false" aria-controls="mark-colors-description" data-option="markColors">ⓘ</button></div><p id="mark-colors-description" class="setting-description" hidden data-t="markColorsInfo"></p></div>
+<div class="setting-item"><div class="setting-row"><label><input id="show-history" type="checkbox"><span class="setting-caption"><span data-t="historyOption"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="show-history-info" aria-expanded="false" aria-controls="show-history-description" data-option="historyOption">ⓘ</button></div><p id="show-history-description" class="setting-description" hidden data-t="historyInfo"></p></div>
       </fieldset>
       <section class="settings-section" aria-labelledby="backup-title">
         <h3 id="backup-title"></h3><p id="backup-scope"></p>
-        <div class="settings-backup-actions"><button type="button" id="backup-export"></button><button type="button" id="backup-import"></button></div>
+        <div class="settings-backup-actions"><button type="button" id="backup-export" class="gc-dialog-button"></button><button type="button" id="backup-import" class="gc-dialog-button"></button></div>
         <input id="backup-file" type="file" accept=".json,application/json" hidden>
         <p id="backup-status" role="status"></p>
       </section>
@@ -178,14 +179,14 @@
 </dialog>
 <dialog id="backup-confirm" aria-labelledby="backup-confirm-title" aria-describedby="backup-confirm-scope">
  <form method="dialog">
-  <div class="dialog-heading"><h2 id="backup-confirm-title" dir="auto"></h2><button id="backup-dismiss" type="submit" value="cancel" data-label="Close">×</button></div>
+  <div class="dialog-heading"><h2 id="backup-confirm-title" dir="auto"></h2><button id="backup-dismiss" type="submit" value="cancel" data-label="Close" class="gc-dialog-button gc-dialog-close">×</button></div>
   <p id="backup-confirm-scope"></p><p id="backup-config"></p><p id="backup-summary"></p><p id="backup-note"></p><p id="backup-theme-note"></p>
   <p id="backup-error" role="alert" hidden></p>
-  <div class="settings-backup-actions"><button id="backup-cancel" value="cancel"></button><button id="backup-restore" type="button" class="primary"></button></div>
+  <div class="settings-backup-actions"><button id="backup-cancel" value="cancel" class="gc-dialog-button"></button><button id="backup-restore" type="button" class="primary gc-dialog-button"></button></div>
  </form>
 </dialog>
 <dialog id="help" aria-labelledby="help-title">
-  <form method="dialog" class="dialog-heading"><h2 id="help-title" data-t="How to play"></h2><button data-label="Close">×</button></form>
+  <form method="dialog" class="dialog-heading"><h2 id="help-title" data-t="How to play"></h2><button data-label="Close" class="gc-dialog-button gc-dialog-close">×</button></form>
   <p id="game-name">Gomoku — Pięć w rzędzie</p>
   <p data-t="computerRules"></p>
   <p data-t="rules"></p>
