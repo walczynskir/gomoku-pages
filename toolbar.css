@@ -27,6 +27,7 @@
   min-height: 44px;
   flex: 0 0 auto;
   padding: 8px 12px;
+  border-radius: var(--palette-toolbar-radius, 8px);
 }
 #game-area .game-toolbar button.shared-settings-button {
   display: inline-grid;
