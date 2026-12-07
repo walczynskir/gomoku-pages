@@ -1,71 +1,4 @@
-/* Games Chest single-row toolbar, adapted from garibaldka/dist/toolbar.css. */
-#game-area .game-toolbar {
-  --toolbar-icon-width: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  gap: 8px;
-  direction: ltr;
-}
-#game-area .game-toolbar .game-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: nowrap;
-  gap: 4px;
-  margin-inline-start: auto;
-  flex: 0 0 auto;
-}
-.new-game-controls { display: flex; flex: none; }
-#game-area .game-toolbar button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: var(--toolbar-icon-width);
-  min-height: 44px;
-  flex: 0 0 auto;
-  padding: 8px 12px;
-  border-radius: var(--palette-toolbar-radius, 8px);
-}
-#game-area .game-toolbar button.shared-settings-button {
-  display: inline-grid;
-  place-items: center;
-  width: var(--toolbar-icon-width);
-  height: 44px;
-  padding: 0;
-}
-.toolbar-icon { display: none; font: 24px/1 system-ui, sans-serif; }
 #game-area .game-toolbar button:disabled { opacity: .45; }
-#game-area .game-toolbar #new-game { border-start-end-radius: 0; border-end-end-radius: 0; }
-#game-area .game-toolbar #new-size {
-  width: var(--toolbar-icon-width);
-  padding: 0;
-  background: var(--wash);
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-}
-.new-game-controls button:focus-visible { z-index: 1; }
-
-#game-area .game-toolbar.toolbar-compact #fullscreen,
-#game-area .game-toolbar.toolbar-compact #help-button,
-#game-area .game-toolbar.toolbar-icons .game-tools button:not(#game-picker-button) {
-  width: var(--toolbar-icon-width);
-  height: 44px;
-  padding: 0;
-}
-.game-toolbar.toolbar-compact #fullscreen .fullscreen-label,
-.game-toolbar.toolbar-compact #help-button .toolbar-label,
-.game-toolbar.toolbar-icons .game-tools :not(#game-picker-button) > .toolbar-label { display: none; }
-.game-toolbar.toolbar-compact #fullscreen .fullscreen-icon,
-.game-toolbar.toolbar-compact #help-button .toolbar-icon,
-.game-toolbar.toolbar-icons .game-tools .toolbar-icon { display: inline; font-size: 24px; line-height: 1; }
-.game-toolbar:not(.toolbar-compact) #fullscreen .fullscreen-label { display: inline; }
-.game-toolbar:not(.toolbar-compact) #fullscreen .fullscreen-icon { display: none; }
-#game-area .game-toolbar #new-game .toolbar-label { display: inline; }
-#game-area .game-toolbar #new-game .toolbar-icon { display: none; }
-#game-area .game-toolbar.toolbar-overflow { overflow-x: auto; }
 #game-area.game-fullscreen .game-toolbar {
   position: sticky;
   top: 0;
@@ -76,23 +9,10 @@
   width: 100%;
   margin-inline: 0;
 }
-#game-area .game-toolbar.toolbar-new-icon #new-game {
-  width: var(--toolbar-icon-width);
-  height: 44px;
-  padding: 0;
-}
-#game-area .game-toolbar.toolbar-new-icon #new-game .toolbar-label { display: none; }
-#game-area .game-toolbar.toolbar-new-icon #new-game .toolbar-icon { display: inline; }
-#game-area .game-toolbar.toolbar-picker-icon #game-picker-button { width: var(--toolbar-icon-width); }
-#game-area .game-toolbar.toolbar-tight { --toolbar-icon-width: var(--toolbar-control-width, 44px); gap: 5px; }
-#game-area .game-toolbar.toolbar-tight .game-tools { gap: 3px; }
-
 @media (max-width: 360px) {
   #game-area.game-fullscreen .game-toolbar { padding-inline: 8px; }
 }
 
-/* The optional history group stays within the right-hand toolbar group. */
-#game-area .game-toolbar .history-controls { display: contents; }
 #game-area.game-fullscreen .game-toolbar { max-width: var(--board-limit); justify-content: space-between; }
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
   #game-area.game-fullscreen .game-toolbar {

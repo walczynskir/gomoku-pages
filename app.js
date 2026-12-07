@@ -36,7 +36,10 @@
   const confirmMove = $('confirm-move');
   const undoButton = $('undo');
   const redoButton = $('redo');
-  const historyControls = $('history-controls');
+  const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
+    startId: 'new-game', dialog: $('restart'), optionsId: 'new-size'
+  });
+  const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
 
   const profileStorage = FiveProfileStorage.create(localStorage, keys);
 
@@ -295,8 +298,7 @@
     for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
     for (const element of document.querySelectorAll('[data-label]')) element.setAttribute('aria-label', t(element.dataset.label));
     const newGameLabel = prefs.language === 'pl' ? 'Nowa gra' : t('New game');
-    $('new-game').querySelector('.toolbar-label').textContent = newGameLabel;
-    $('new-game').setAttribute('aria-label', newGameLabel);
+    $('settings-button').querySelector('[data-gc-toolbar-label]').textContent = t('Settings');
     $('restart-title').textContent = newGameLabel;
     restartDialog.querySelector('button[value="start"]').textContent = newGameLabel;
     renderSettings();
@@ -505,10 +507,15 @@
     const touchHint = $('touch-move-hint');
     touchHint.hidden = selected !== null || Boolean(game.result) || computerTurn();
     touchHint.textContent = touchHint.hidden ? '' : t('touchSelectSquare');
-    historyControls.hidden = !prefs.history;
+    undoButton.hidden = redoButton.hidden = !prefs.history;
+    updateNewGame({
+      label: prefs.language === 'pl' ? 'Nowa gra' : t('New game'),
+      optionsLabel: t('size'),
+      confirmStart: session.started && !game.result
+    });
     undoButton.disabled = undoFrom() < 0;
     redoButton.disabled = !future.length;
-    fitToolbar();
+    refreshToolbar();
     renderProgress();
     confirmMove.parentElement.classList.toggle('game-ended', Boolean(game.result));
     confirmMove.textContent = game.result
@@ -711,30 +718,6 @@
     scheduleComputer();
   }
 
-  // Adapted from Garibaldka's accepted Games Chest toolbar.
-  document.querySelector('#game-picker-button').addEventListener('game-picker-label-change', fitToolbar);
-  function fitToolbar() {
-    const toolbar = document.querySelector('.game-toolbar');
-    toolbar.classList.remove('toolbar-compact', 'toolbar-icons', 'toolbar-new-icon', 'toolbar-picker-icon', 'toolbar-tight', 'toolbar-overflow');
-    const style = getComputedStyle(toolbar);
-    const available = toolbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    const tools = toolbar.querySelector('.game-tools');
-    const newGameControls = toolbar.querySelector('.new-game-controls');
-    const required = () => Math.ceil(newGameControls.getBoundingClientRect().width +
-      tools.getBoundingClientRect().width + parseFloat(style.columnGap));
-    if (required() > available) toolbar.classList.add('toolbar-compact');
-    if (required() > available) toolbar.classList.add('toolbar-icons');
-    if (required() > available) toolbar.classList.add('toolbar-new-icon');
-    if (required() > available) toolbar.classList.add('toolbar-picker-icon');
-    if (required() > available) {
-      toolbar.classList.add('toolbar-tight');
-      const toolsCount = [...tools.querySelectorAll('button')].filter(button => button.getClientRects().length).length;
-      const gaps = parseFloat(style.columnGap) + (toolsCount - 1) * parseFloat(getComputedStyle(tools).columnGap);
-      toolbar.style.setProperty('--toolbar-control-width', Math.max(30, Math.floor((available - gaps) / (toolsCount + 2))) + 'px');
-    }
-    if (required() > available) toolbar.classList.add('toolbar-overflow');
-  }
-
   function renderFullscreen() {
     const active = $('game-area').classList.contains('game-fullscreen');
     const label = t(active ? 'Exit full screen' : 'Full screen');
@@ -742,8 +725,8 @@
     button.setAttribute('aria-pressed', active);
     button.setAttribute('aria-label', label);
     button.title = label;
-    button.querySelector('.fullscreen-label').textContent = label;
-    fitToolbar();
+    $('fullscreen-label').textContent = label;
+    refreshToolbar();
   }
 
   $('language').onchange = event => {
@@ -805,7 +788,7 @@
     $('settings').showModal();
   };
   $('settings').onclose = () => {
-    backupRead++; $('backup-import').disabled = false; $('settings-button').focus();
+    backupRead++; $('backup-import').disabled = false; GamesChestToolbar.focus($('settings-button'));
   };
   $('settings-retry').onclick = () => {
     if (save('prefs', prefs)) {
@@ -813,7 +796,10 @@
     }
   };
   $('help-button').onclick = () => $('help').showModal();
-  function requestNewGame(chooseSize = false) {
+  $('help').addEventListener('close', () => GamesChestToolbar.focus($('help-button')));
+  $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
+  let newGameOpener;
+  function requestNewGame(chooseSize = false, opener = $('new-game')) {
     if (restartDialog.open) return;
     const confirmReplacement = session.started && !game.result;
     if (!chooseSize && !confirmReplacement) {
@@ -821,6 +807,7 @@
       return;
     }
     restartGameId = gameId;
+    newGameOpener = opener;
     boardSizeOptions.hidden = !chooseSize;
     boardSizeChoice.value = String(prefs.size);
     const warning = $('restart-message');
@@ -832,7 +819,7 @@
     if (chooseSize) boardSizeOptions.querySelector(':checked').focus();
   }
   $('new-game').onclick = () => requestNewGame();
-  $('new-size').onclick = () => requestNewGame(true);
+  $('new-size').onclick = () => requestNewGame(true, $('new-size'));
   for (const button of restartDialog.querySelectorAll('button[type="button"]')) {
     button.onclick = () => restartDialog.close();
   }
@@ -844,9 +831,10 @@
     const size = boardSizeOptions.hidden ? prefs.size : Number(boardSizeChoice.value);
     if (confirmed && expectedId === gameId && sizes.includes(size)) start(size);
     else scheduleComputer();
+    newGameOpener?.focus({ preventScroll: true });
   };
   confirmMove.onclick = () => {
-    if (game.result) requestNewGame();
+    if (game.result) requestNewGame(false, confirmMove);
     else place(selected);
   };
   const gameArea = $('game-area');
@@ -876,12 +864,12 @@
     if (event.key === 'Escape' && !event.defaultPrevented && !document.fullscreenElement &&
         gameArea.classList.contains('game-fullscreen') && !document.querySelector('dialog[open]')) {
       setFullscreen(false);
-      $('fullscreen').focus();
+      GamesChestToolbar.focus($('fullscreen'));
     }
   });
   document.querySelectorAll('main ~ dialog').forEach(dialog => $('game-area').append(dialog));
-  new ResizeObserver(fitToolbar).observe(document.querySelector('.game-toolbar'));
-  document.fonts.ready.then(fitToolbar);
+
+  document.fonts.ready.then(refreshToolbar);
   addLanguages($('language'));
   if (saveGame()) recordFinished();
   buildBoard();

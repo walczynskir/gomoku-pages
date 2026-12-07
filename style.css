@@ -61,7 +61,6 @@ main { max-width: 62rem; padding: 12px; margin: auto; background: var(--bg) }
 .game-toolbar, .game-tools, .board-actions { display: flex; align-items: center; gap: 6px }
 .game-toolbar { justify-content: space-between; margin-block-end: 10px }
 .game-tools { justify-content: flex-end }
-#new-game { flex-shrink: 0 }
 #status { font-weight: 700; margin: 8px 0 0 }
 #touch-move-hint { display: none; font-size: .875em; font-weight: 400 }
 @media (any-pointer: coarse) {
@@ -128,7 +127,6 @@ body.game-expanded { overflow: hidden }
   .header-controls { display: contents }
   .preferences { width: 100% }
   .preferences :is(select, .gc-theme-trigger) { width: 50%; min-width: 0 }
-  #help-button, #new-game { font-size: .88em }
 }
 @media (max-width: 350px) {
   .brand { font-size: 1.03rem }
