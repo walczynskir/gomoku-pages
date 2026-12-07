@@ -18,9 +18,8 @@
   const basic = catalogue.standardIds.map(id => [localId(id), id]);
   const featured = basic.slice(0, 4);
   const rewards = catalogue.scenicIds.map(id => [localId(id), id, FiveAchievements.themeRules[localId(id)]]);
-  const paletteOf = id => ({ garden: 'sage', 'orange-grove': 'tangerine', navy: 'night-sky' })[id] ?? id;
+  const illustrations = new Map(rewards.map(([id, slot]) => [id, slot]));
   const themeLabel = id => catalogue.name(themes.find(entry => entry[0] === id)?.[1] ?? id);
-  const illustrated = id => rewards.some(([reward]) => reward === id);
   const themes = [...basic, ...rewards];
   const sameDeviceTouch = matchMedia('(any-pointer: coarse)');
   const board = $('board');
@@ -33,6 +32,7 @@
   const otherMark = mark => mark === 'X' ? 'O' : 'X';
   const markColors = $('mark-colors');
   const theme = $('theme');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   const confirmMove = $('confirm-move');
   const undoButton = $('undo');
   const redoButton = $('redo');
@@ -264,16 +264,22 @@
     if (newlyFailed) $('settings').querySelector('.settings-body').scrollTop = 0;
   }
 
+  function applyTheme(element, id) {
+    element.dataset.theme = catalogue.palette(id);
+    const illustration = illustrations.get(id);
+    if (illustration) element.dataset.scenicReward = illustration;
+    else delete element.dataset.scenicReward;
+  }
+
   function applyPreferences() {
     const root = document.documentElement;
     root.lang = prefs.language;
     root.dir = prefs.language === 'ar' ? 'rtl' : 'ltr';
-    root.dataset.theme = paletteOf(prefs.theme);
-    if (illustrated(prefs.theme)) root.dataset.illustration = prefs.theme;
-    else delete root.dataset.illustration;
+    applyTheme(root, prefs.theme);
     root.toggleAttribute('data-high-contrast', prefs.contrast);
     root.toggleAttribute('data-mark-colors', prefs.markColors);
     root.dataset.textSize = prefs.large ? 'large' : 'normal';
+    themeColor.content = getComputedStyle(root).getPropertyValue('--accent').trim();
     document.title = 'Gomoku — ' + t('title');
     $('game-name').textContent = document.title;
     $('contrast').setAttribute('aria-pressed', prefs.contrast);
@@ -318,9 +324,10 @@
     ];
     const thumbnail = document.createElement('span');
     thumbnail.className = 'theme-thumbnail';
-    thumbnail.style.cssText = palettes.get(paletteOf(id)) ?? '';
-    thumbnail.dataset.theme = paletteOf(id);
-    if (illustrated(id)) thumbnail.dataset.illustration = id;
+    applyTheme(thumbnail, id);
+    thumbnail.style.cssText = palettes.get(thumbnail.dataset.theme) ?? '';
+    const picture = catalogue.pictures[thumbnail.dataset.scenicReward];
+    if (picture) thumbnail.style.setProperty('--preview-image', `url("vendor/games-chest-ui/${picture}")`);
     thumbnail.setAttribute('aria-hidden', 'true');
     const grid = document.createElement('span');
     grid.className = 'board-grid';
