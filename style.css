@@ -163,36 +163,6 @@ body.game-expanded { overflow: hidden }
   }
 }
 
-[data-theme="herbal"] {
-  --palette-bg: #dfe9dc;
-  --palette-ink: #20372d;
-  --palette-muted: #4a665a;
-  --palette-accent: #2f5c46;
-  --palette-line: #a7baab;
-  --palette-wash: #c9dbc9;
-  --palette-paper: #eff5e9;
-}
-
-/* Colours from the corresponding Eight Aces themes, for the board and its preview. */
-[data-theme="tropics"] {
-  --palette-bg: #e4edf0;
-  --palette-paper: #f3f4eb;
-  --palette-ink: #152f42;
-  --palette-muted: #38596b;
-  --palette-accent: #184e77;
-  --palette-line: #9eb6bf;
-  --palette-wash: #dcebef;
-}
-[data-theme="beach"] {
-  --palette-bg: #ebddc5;
-  --palette-paper: #f7f2e7;
-  --palette-ink: #12363f;
-  --palette-muted: #3e5b60;
-  --palette-accent: #07586a;
-  --palette-line: #9eaeb0;
-  --palette-wash: #e7eee8;
-}
-
 /* Keep the shared illustration outside the opaque playing surface. */
 :root[data-scenic-reward="orange-grove"] { --scene-position: center 30% }
 :root[data-scenic-reward="copper"] { --scene-position: center 9% }

@@ -266,6 +266,7 @@
 
   function applyTheme(element, id) {
     element.dataset.theme = catalogue.palette(id);
+    element.dataset.gcPalette = ({ sage: 'classic', herbal: 'sage', 'night-sky': 'starry-sky' })[id] ?? id;
     const illustration = illustrations.get(id);
     if (illustration) element.dataset.scenicReward = illustration;
     else delete element.dataset.scenicReward;
@@ -305,16 +306,6 @@
     renderBoard();
   }
 
-  const palettes = new Map();
-  try {
-    for (const rule of $('theme-palettes').sheet.cssRules) {
-      const id = rule.selectorText?.match(/^:root\[data-theme="([a-z-]+)"\]$/)?.[1];
-      if (id) palettes.set(id, rule.style.cssText);
-    }
-  } catch {
-    // Some browsers block stylesheet inspection for file URLs. Serve dist over HTTP for previews.
-  }
-
   function createThumbnail(id) {
     const sample = [
       '.......',
@@ -325,7 +316,6 @@
     const thumbnail = document.createElement('span');
     thumbnail.className = 'theme-thumbnail';
     applyTheme(thumbnail, id);
-    thumbnail.style.cssText = palettes.get(thumbnail.dataset.theme) ?? '';
     const picture = catalogue.pictures[thumbnail.dataset.scenicReward];
     if (picture) thumbnail.style.setProperty('--preview-image', `url("vendor/games-chest-ui/${picture}")`);
     thumbnail.setAttribute('aria-hidden', 'true');
