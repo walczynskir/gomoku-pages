@@ -50,7 +50,7 @@ button:hover:not(:disabled) { border-color: var(--accent) }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 .primary { color: var(--primary-ink); background: var(--primary-bg); border-color: var(--primary-bg) }
 header, footer { border-block-end: 1px solid var(--line); padding: 10px max(12px, calc((100% - 66rem) / 2)) }
-header, .header-controls, .accessibility-controls, .preferences { display: flex; align-items: center; gap: 8px }
+header, .header-controls, .accessibility-controls { display: flex; align-items: center; gap: 8px }
 header { justify-content: space-between }
 .brand { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: 1.18rem; font-weight: 750; text-decoration: none; line-height: 1.12 }
 .brand img { flex: none; background: #f6f5f0; border-radius: 6px }
@@ -126,7 +126,6 @@ body.game-expanded { overflow: hidden }
   header { flex-wrap: wrap }
   .header-controls { display: contents }
   .preferences { width: 100% }
-  .preferences :is(select, .gc-theme-trigger) { width: 50%; min-width: 0 }
 }
 @media (max-width: 350px) {
   .brand { font-size: 1.03rem }
@@ -145,7 +144,6 @@ body.game-expanded { overflow: hidden }
   header { flex-wrap: nowrap }
   .header-controls { display: flex }
   .preferences { width: auto }
-  .preferences :is(select, .gc-theme-trigger) { width: auto; max-width: 10rem }
   main:not(.game-fullscreen) .game {
     grid-template-columns: minmax(0, min(52%, max(12rem, calc(100dvh - 8.75rem)))) minmax(0, 1fr);
   }
