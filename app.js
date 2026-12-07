@@ -24,6 +24,7 @@
   const sameDeviceTouch = matchMedia('(any-pointer: coarse)');
   const board = $('board');
   const restartDialog = $('restart');
+  const showNewGameDialog = GamesChestNewGameDialog.mount(restartDialog);
   const boardSizeOptions = $('board-size-options');
   const boardSizeChoice = restartDialog.querySelector('form').elements['board-size'];
   const difficulty = $('difficulty');
@@ -798,7 +799,6 @@
   $('help-button').onclick = () => $('help').showModal();
   $('help').addEventListener('close', () => GamesChestToolbar.focus($('help-button')));
   $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
-  let newGameOpener;
   function requestNewGame(chooseSize = false, opener = $('new-game')) {
     if (restartDialog.open) return;
     const confirmReplacement = session.started && !game.result;
@@ -807,22 +807,16 @@
       return;
     }
     restartGameId = gameId;
-    newGameOpener = opener;
     boardSizeOptions.hidden = !chooseSize;
     boardSizeChoice.value = String(prefs.size);
     const warning = $('restart-message');
     warning.hidden = !confirmReplacement;
     warning.textContent = confirmReplacement ? t(session.outcome ? 'restartRecorded' : 'restartLoss') : '';
     stopComputer();
-    restartDialog.returnValue = '';
-    restartDialog.showModal();
-    if (chooseSize) boardSizeOptions.querySelector(':checked').focus();
+    showNewGameDialog({ opener, initialFocus: chooseSize ? boardSizeOptions.querySelector(':checked') : undefined });
   }
   $('new-game').onclick = () => requestNewGame();
   $('new-size').onclick = () => requestNewGame(true, $('new-size'));
-  for (const button of restartDialog.querySelectorAll('button[type="button"]')) {
-    button.onclick = () => restartDialog.close();
-  }
   restartDialog.onclose = () => {
     const confirmed = restartDialog.returnValue === 'start';
     const expectedId = restartGameId;
@@ -831,7 +825,6 @@
     const size = boardSizeOptions.hidden ? prefs.size : Number(boardSizeChoice.value);
     if (confirmed && expectedId === gameId && sizes.includes(size)) start(size);
     else scheduleComputer();
-    newGameOpener?.focus({ preventScroll: true });
   };
   confirmMove.onclick = () => {
     if (game.result) requestNewGame(false, confirmMove);

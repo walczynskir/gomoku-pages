@@ -31,9 +31,6 @@ header .accessibility-controls { flex: none; }
 
 #game-area.game-fullscreen { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
 
-#restart { width: min(27rem, calc(100% - 24px)); }
-#restart .dialog-heading button { min-width: 44px; }
-#restart .dialog-actions { justify-content: flex-end; margin-block-start: 1rem; }
 #board-size-options { min-inline-size: 0; border: 0; padding: 0; margin: .9rem 0 0; }
 #board-size-options legend { font-weight: 650; margin-block-end: 6px; }
 #board-size-options > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
