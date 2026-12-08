@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon-32.png?v=1.0.3" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon-16.png?v=1.0.3" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.0.3" sizes="180x180">
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.12.2" id="theme-palettes">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.13.10" id="theme-palettes">
 <link rel="stylesheet" href="style.css?v=1.14.4">
 <link rel="stylesheet" href="shared-game.css?v=0.7.0">
 <link rel="stylesheet" href="toolbar.css?v=1.14.0">
@@ -62,6 +62,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 </head>
 <body>
 <header class="gc-theme-header">
@@ -97,7 +98,7 @@
       <button id="settings-button" dir="auto" class="shared-settings-button" data-label="Settings" aria-haspopup="dialog" data-gc-action="settings"><span data-gc-toolbar-label data-t="Settings"></span></button>
     </div>
   </div>
-  <section class="game gc-theme-table gc-theme-scene-table">
+  <section class="game gc-theme-table gc-theme-scene-table" data-gc-game-panel>
     <div id="board" class="board-grid" role="grid"></div>
     <p id="status" role="status"><span id="turn-status"></span><span id="touch-move-hint" hidden></span></p>
     <div class="board-actions" data-gc-button-frames>
@@ -119,7 +120,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.14.12</span>
+    <span id="footer-version" translate="no">v1.14.13</span>
   </div>
 </footer>
 <dialog id="progress-dialog" class="progress-summary" aria-labelledby="progress-title" translate="no">

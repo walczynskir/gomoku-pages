@@ -166,14 +166,13 @@ body.game-expanded { overflow: hidden }
 :root[data-scenic-reward] .game {
   padding: 0 .65rem .65rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
 }
 :root[data-scenic-reward] .game::before {
   content: "";
   display: block;
   height: clamp(58px, 17vw, 88px);
   margin: 0 -.65rem .45rem;
-  border-radius: 11px 11px 0 0;
+  border-radius: var(--palette-game-panel-radius) var(--palette-game-panel-radius) 0 0;
   background-image: inherit;
   background-position: var(--scene-position, center);
   background-size: cover;
