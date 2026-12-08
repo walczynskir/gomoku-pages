@@ -59,18 +59,19 @@
 <script defer src="shared-welcome.js?v=1.10.0" data-game="gomoku"></script>
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.13.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.13.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.15.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.15.2">
 </head>
 <body>
-<header class="gc-theme-header">
-  <a class="brand" href="./"><img src="logo.png?v=1.0.3" alt="" width="30" height="30"><span translate="no">Gomoku</span></a>
+<header class="gc-theme-header" data-gc-game-header>
+  <a class="brand" href="./" data-gc-header-brand><img src="logo.png?v=1.0.3" alt="" width="30" height="30"><span translate="no">Gomoku</span></a>
   <div class="header-controls">
     <div class="accessibility-controls">
-      <button id="contrast" data-gc-contrast aria-pressed="false" data-label="High contrast"><span aria-hidden="true">◐</span> <span data-t="contrast">Kontrast</span></button>
-      <label class="text-size-control"><input type="checkbox" id="large" data-label="Larger text"><span aria-hidden="true">A+</span></label>
+      <button id="contrast" data-gc-contrast aria-pressed="false" data-label="High contrast"><span data-t="contrast">Kontrast</span></button>
+      <label data-gc-header-text-size><input type="checkbox" id="large" data-label="Larger text"><span aria-hidden="true">A+</span></label>
     </div>
     <div class="preferences gc-theme-preferences gc-preference-fields">
       <select id="language" data-label="Language"></select>
@@ -120,7 +121,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.14.13</span>
+    <span id="footer-version" translate="no">v1.14.14</span>
   </div>
 </footer>
 <dialog id="progress-dialog" class="progress-summary" aria-labelledby="progress-title" translate="no">
@@ -211,5 +212,6 @@
     <div class="gc-new-game-dialog__footer"><div class="gc-new-game-dialog__actions"><button type="button" data-gc-dialog-cancel>Anuluj</button><button value="start" class="primary" data-t="New game"></button></div></div>
   </form>
 </dialog>
+<script type="module" src="vendor/games-chest-ui/game-header.js?v=0.15.2"></script>
 </body>
 </html>
