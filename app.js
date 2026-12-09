@@ -348,7 +348,7 @@
           id, label: catalogue.name(label), available: available(entry),
           reward: reward && {
             goal: reward.goal, count: progress.count,
-            description: t(reward.metric === 'wins' ? 'winProgress' : 'progress', { count: progress.count, goal: reward.goal }),
+            description: t(reward.metric === 'wins' ? 'rewardWins' : 'rewardFinished'),
             extra: progress.carry && progress.count < reward.goal
               ? progress.carry >= reward.legacyGoal ? t('legacyUnlocked') : t('legacyProgress', { count: progress.carry, goal: reward.legacyGoal })
               : undefined
