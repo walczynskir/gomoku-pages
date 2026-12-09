@@ -1,3 +1,4 @@
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -255,6 +256,7 @@
   };
 
   function renderSettings() {
+    gameSettings.render(prefs.language);
     const labels = settingsDialogStrings[prefs.language] ?? settingsDialogStrings.en;
     for (const element of $('settings').querySelectorAll('[data-setting]')) {
       element.textContent = labels[element.dataset.setting];
@@ -776,20 +778,13 @@
   };
   undoButton.onclick = () => navigateHistory(true);
   redoButton.onclick = () => navigateHistory(false);
-  for (const option of ['difficulty', 'starter-rule', 'player-mark', 'mark-colors', 'show-history', 'sliding']) {
-    const info = $(option + '-info');
-    const description = $(option + '-description');
-    info.onclick = () => {
-      description.hidden = !description.hidden;
-      info.setAttribute('aria-expanded', !description.hidden);
-    };
-  }
-  $('settings-button').onclick = () => {
-    renderSettings();
-    $('settings').showModal();
-  };
+  const gameSettings = mountSettingsDialog($('settings'), {
+    opener: $('settings-button'),
+    restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
+    onOpen: renderSettings,
+  });
   $('settings').onclose = () => {
-    backupRead++; $('backup-import').disabled = false; GamesChestToolbar.focus($('settings-button'));
+    backupRead++; $('backup-import').disabled = false;
   };
   $('settings-retry').onclick = () => {
     if (save('prefs', prefs)) {
