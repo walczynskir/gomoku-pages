@@ -16,7 +16,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const { catalogue } = GamesChestThemeGallery;
   const localId = id => ({ classic: 'sage', sage: 'herbal', 'starry-sky': 'night-sky' })[id] ?? id;
-  const basic = catalogue.standardIds.map(id => [localId(id), id]);
+  const basic = (catalogue.selectableIds ?? catalogue.standardIds).map(id => [localId(id), id]);
   const featured = basic.slice(0, 4);
   const rewards = catalogue.scenicIds.map(id => [localId(id), id, FiveAchievements.themeRules[localId(id)]]);
   const illustrations = new Map(rewards.map(([id, slot]) => [id, slot]));
