@@ -829,7 +829,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const outsideGame = document.querySelectorAll('body > header, body > footer');
   function setFullscreen(active) {
     gameArea.classList.toggle('game-fullscreen', active);
-    document.body.classList.toggle('game-expanded', active);
+    document.body.toggleAttribute('data-gc-page-fullscreen', active);
     for (const element of outsideGame) element.inert = active;
     renderFullscreen();
   }

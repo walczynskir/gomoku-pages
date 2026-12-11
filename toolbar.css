@@ -29,7 +29,6 @@ header .accessibility-controls { flex: none; }
   header #contrast { padding-inline: 6px; }
 }
 
-#game-area.game-fullscreen { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
 
 #board-size-options { min-inline-size: 0; border: 0; padding: 0; margin: .9rem 0 0; }
 #board-size-options legend { font-weight: 650; margin-block-end: 6px; }

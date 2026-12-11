@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon-16.png?v=1.0.3" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.0.3" sizes="180x180">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1" id="theme-palettes">
-<link rel="stylesheet" href="style.css?v=1.14.4">
+<link rel="stylesheet" href="style.css?v=1.15.4">
 <link rel="stylesheet" href="shared-game.css?v=0.7.0">
 <link rel="stylesheet" href="toolbar.css?v=1.14.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.40.0">
@@ -46,7 +46,7 @@
 <script defer src="statistics-reset.js?v=1.3.4"></script><script src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="app.js?v=1.15.1"></script>
+<script type="module" src="app.js?v=1.15.4"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="gomoku.walczynskir.chatgpt.site,gomoku.games-chest.com" data-tag="piec-w-rzedzie"></script>
 <link rel="stylesheet" href="progress-bar.css?v=1.12.10">
 <link rel="stylesheet" href="progress-summary.css?v=1.3.1">
@@ -65,9 +65,10 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.41.0">
 </head>
-<body>
-<header class="gc-theme-header" data-gc-game-header>
+<body class="gc-game-page" data-gc-page-scroll="main">
+<header data-gc-page-part="header" class="gc-theme-header" data-gc-game-header>
   <a class="brand" href="./" data-gc-header-brand><img src="logo.png?v=1.0.3" alt="" width="30" height="30"><span translate="no">Gomoku</span></a>
   <div class="header-controls">
     <div class="accessibility-controls">
@@ -80,14 +81,14 @@
     </div>
   </div>
 </header>
-<main id="game-area">
-  <button id="my-progress" type="button" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no">
+<main class="gc-game-page__main" id="game-area">
+  <button id="my-progress" data-gc-page-part="progress" type="button" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no">
   <strong id="progress-name">Moje postępy</strong>
   <span class="progress-count"><span aria-hidden="true">🏆</span> <bdi id="progress-wins">0</bdi></span>
   <span class="progress-count" id="progress-next" hidden><span aria-hidden="true">🎁</span> <bdi id="progress-next-count"></bdi></span>
   <span class="progress-chevron" aria-hidden="true">›</span>
 </button>
-  <div class="game-toolbar">
+  <div class="game-toolbar" data-gc-page-part="toolbar">
     <div id="new-game-controls" translate="no"></div>
     <div class="game-tools"><button id="game-picker-button" type="button" aria-haspopup="dialog" aria-controls="game-picker" aria-label="Inne gry" translate="no" data-gc-action="games">
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span class="toolbar-label" data-gc-toolbar-label>Inne gry</span></button>
@@ -100,7 +101,7 @@
       <button id="settings-button" dir="auto" class="shared-settings-button" data-label="Settings" aria-haspopup="dialog" data-gc-action="settings"><span data-gc-toolbar-label data-t="Settings"></span></button>
     </div>
   </div>
-  <section class="game gc-theme-table gc-theme-scene-table" data-gc-game-panel>
+  <section data-gc-page-part="board" class="game gc-theme-table gc-theme-scene-table" data-gc-game-panel>
     <div id="board" class="board-grid" role="grid"></div>
     <p id="status" role="status"><span id="turn-status"></span><span id="touch-move-hint" hidden></span></p>
     <div class="board-actions" data-gc-button-frames>
@@ -122,7 +123,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.15.3</span>
+    <span id="footer-version" translate="no">v1.15.4</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>

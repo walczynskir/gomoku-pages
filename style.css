@@ -56,8 +56,10 @@ header { justify-content: space-between }
 .brand img { flex: none; background: #f6f5f0; border-radius: 6px }
 .text-size-control { display: flex; min-height: 44px; align-items: center; gap: 4px; font-weight: 750; white-space: nowrap }
 
-main { max-width: 62rem; padding: 12px; margin: auto; background: var(--bg) }
+.gc-game-page { --gc-page-max-width: 62rem; --gc-page-fullscreen-inset: 8px; --gc-page-fullscreen-gap: 0px; }
+main { background: var(--bg) }
 .game-toolbar, .game, .credits-content { max-width: var(--board-limit); margin-inline: auto }
+.gc-game-page__main > .game { inline-size: 100%; }
 .game-toolbar, .game-tools, .board-actions { display: flex; align-items: center; gap: 6px }
 .game-toolbar { justify-content: space-between; margin-block-end: 10px }
 .game-tools { justify-content: flex-end }
@@ -112,15 +114,7 @@ dialog::backdrop { background: #101b17a0 }
 }
 .theme-thumbnail .board-grid { width: 84% }
 .theme-thumbnail .cell { font-size: clamp(9px, calc(75cqw / var(--size)), 24px) }
-#game-area.game-fullscreen { max-width: none; overflow: auto; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); --board-limit: min(35rem, 100%, max(13rem, calc(100dvh - 8.5rem))) }
-body.game-expanded { overflow: hidden }
-#game-area.game-fullscreen {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 8;
-}
+#game-area.game-fullscreen { --board-limit: min(35rem, 100%, max(13rem, calc(100dvh - 8.5rem))) }
 @media (not (any-pointer:coarse)) { .board-actions:not(.game-ended) { display: none } }
 @media (max-width: 720px) {
   header { flex-wrap: wrap }
