@@ -13,13 +13,16 @@
 <link rel="icon" href="favicon.ico?v=1.0.3" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon-32.png?v=1.0.3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.0.3" sizes="180x180">
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
-<link rel="stylesheet" href="style.css?v=1.12.7">
+<link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.42.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.42.0">
+<script src="vendor/games-chest-ui/credits-page.js?v=0.42.0" data-gc-credits-preferences="piec-w-rzedzie-profile-v1 prefs" data-gc-credits-fallback="piec-w-rzedzie-preferences-v1" data-gc-credits-legacy-sage data-gc-credits-night="starry-sky"></script>
+<link rel="stylesheet" href="vendor/games-chest-ui/credits-page.css?v=0.42.0">
 </head>
-<body>
-<header><a class="brand" href="./"><img src="logo.png?v=1.0.3" width="30" height="30" alt="">Gomoku</a></header>
-<main class="credits-content">
-<h1>Autorzy i licencje</h1>
+<body class="gc-credits-page">
+<main class="gc-credits-page__main">
+<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do gry</a></p>
+
+<h1 data-gc-credits-heading>Autorzy i licencje</h1>
 <p>Projekt Games Chest Roberta Walczyńskiego, przygotowany z pomocą OpenAI Codex. Logo i ikona karty powstały dla tej gry.</p>
 <p>Palety, puchar i konfetti pochodzą z <a href="https://github.com/walczynskir/sudoku-notatnik">Trenera Sudoku</a>. Wspólne style przycisków, nawigacja Games Chest i część tłumaczeń pochodzą z <a href="https://github.com/walczynskir/domino">Domino</a>. Autor obu projektów: Robert Walczyński.</p>
 <p>Gra używa fontów systemowych oraz znaków Unicode. Pakiet gry nie zawiera bibliotek ani fontów zewnętrznych. Ikony ostatnich gier wczytują się z katalogu <a href="https://games-chest.com/">Games Chest</a>.</p>
@@ -33,6 +36,8 @@
 <p>The Garden, Tropics, Beach, Orange Grove, Copper &amp; Patina, and Andromeda night sky illustrations come from Eight Aces and were created with OpenAI ImageGen.</p>
 <p>The wooden logo and simplified favicon were created with OpenAI ImageGen, inspired by a reference supplied by the user. Published sizes are derived from those illustrations.</p>
 </section>
+
+<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do gry</a></p>
 </main>
 </body>
 </html>
