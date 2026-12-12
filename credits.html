@@ -1,42 +1,48 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-gc-credits-page>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autorzy i licencje · Gomoku</title>
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/credits-page.css">
+  <script src="vendor/games-chest-ui/credits-page.js" data-gc-credits-preferences="piec-w-rzedzie-profile-v1 prefs" data-gc-credits-fallback="piec-w-rzedzie-preferences-v1" data-gc-credits-legacy-sage data-gc-credits-night="starry-sky"></script>
 <meta name="theme-color" content="#355e4c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gomoku">
 <link rel="manifest" href="manifest.webmanifest">
 <script defer src="pwa.js"></script>
-<title>Autorzy i licencje · Gomoku</title>
 <link rel="icon" href="favicon.ico?v=1.0.3" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon-32.png?v=1.0.3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.0.3" sizes="180x180">
-<link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.42.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.42.0">
-<script src="vendor/games-chest-ui/credits-page.js?v=0.42.0" data-gc-credits-preferences="piec-w-rzedzie-profile-v1 prefs" data-gc-credits-fallback="piec-w-rzedzie-preferences-v1" data-gc-credits-legacy-sage data-gc-credits-night="starry-sky"></script>
-<script defer src="credits.js?v=1.15.6"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/credits-page.css?v=0.42.0">
 </head>
 <body class="gc-credits-page">
-<main class="gc-credits-page__main">
-<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do gry</a></p>
-
-<h1 data-gc-credits-heading>Autorzy i licencje</h1>
-<p data-gomoku-credit="project">Projekt Games Chest Roberta Walczyńskiego, przygotowany z pomocą OpenAI Codex. Logo i ikona karty powstały dla tej gry.</p>
-<p data-gomoku-credit="sources">Palety, puchar i konfetti pochodzą z <a data-credit-link="sudoku" href="https://github.com/walczynskir/sudoku-notatnik">Trenera Sudoku</a>. Wspólne style przycisków, nawigacja Games Chest i część tłumaczeń pochodzą z <a data-credit-link="domino" href="https://github.com/walczynskir/domino">Domino</a>. Autor obu projektów: Robert Walczyński.</p>
+  <main class="gc-credits-page__main">
+    <p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>
+    <h1 data-gc-credits-heading="Gomoku" translate="no">Autorzy i licencje</h1>
+    <section data-gc-project-credits lang="pl" translate="no" aria-labelledby="gc-project-credits-title">
+      <h2 data-gc-project-credits-copy="authorHeading" id="gc-project-credits-title">Autor projektu</h2>
+      <p><strong dir="auto">Robert Walczyński</strong></p>
+      <p data-gc-project-credits-copy="authorDescription">Pomysł, rozwój i kierunek projektu.</p>
+      <h2 data-gc-project-credits-copy="supportHeading">Wsparcie przy tworzeniu</h2>
+      <p data-gc-project-credits-copy="supportDescription">Aplikacja rozwijana z pomocą OpenAI Codex.</p>
+    </section>
+    <div data-gc-credits-content>
+<p data-gomoku-credit="sources">Palety, puchar i konfetti pochodzą z <a data-credit-link="sudoku" href="https://rsudoku.pl/credits.html">Trenera Sudoku</a>. Wspólne style przycisków, nawigacja Games Chest i część tłumaczeń pochodzą z <a data-credit-link="domino" href="https://domino.games-chest.com/credits.html">Domino</a>. Autor obu projektów: Robert Walczyński.</p>
 <p data-gomoku-credit="fonts">Gra używa fontów systemowych oraz znaków Unicode. Pakiet gry nie zawiera bibliotek ani fontów zewnętrznych. Ikony ostatnich gier wczytują się z katalogu <a data-credit-link="catalog" href="https://games-chest.com/">Games Chest</a>.</p>
 <p data-gomoku-credit="themes">Ilustracje Ogrodu, Tropików, Plaży, Pomarańczowego gaju, Miedzi i patyny oraz Nocnego nieba z Andromedą pochodzą z gry Osiem Asów i zostały utworzone w OpenAI ImageGen.</p>
 <p data-gomoku-credit="logo">Drewniane logo i uproszczona favicon powstały w OpenAI ImageGen na podstawie inspiracji przekazanej przez użytkownika. Rozmiary publikacyjne przygotowano z tych ilustracji.</p>
-
-<section data-gc-credits-notices lang="pl" translate="no" aria-labelledby="gc-credits-notices-title">
-  <h2 id="gc-credits-notices-title">Zasoby wspólne</h2>
-  <p>Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.</p>
-  <p><a href="https://flagpedia.net/download/images">Źródło i warunki użycia</a></p>
+    </div>
+    <section data-gc-credits-notices lang="pl" translate="no" aria-labelledby="gc-credits-notices-title">
+      <h2 id="gc-credits-notices-title">Zasoby wspólne</h2>
+      <p>Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.</p>
+      <p><a href="https://flagpedia.net/download/images">Źródło i warunki użycia</a></p>
+    </section>
+    <p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>
+  </main>
+<script defer src="credits.js?v=1.15.6"></script>
   <script type="module" src="vendor/games-chest-ui/credits-notices.js"></script>
-</section>
-<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do gry</a></p>
-</main>
 </body>
 </html>
