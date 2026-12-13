@@ -452,7 +452,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const progress = currentProgress();
     return { ...FiveProgressBackup.summary(progress), ...difficultyTotals(progress.results) };
   };
-  const statisticsReset = createStatisticsReset('gomoku-statistics-baseline-v1', '#progress-dialog',
+  const paintProgressOverview = GamesChestProgressOverview.mount({
+    trigger: $('my-progress'), dialog: $('progress-dialog'),
+    metricsList: $('progress-metrics'),
+  });
+  const statisticsReset = createStatisticsReset('gomoku-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
     currentStatistics, renderProgress);
 
   function renderLevelStatistics(totals) {
@@ -488,15 +492,23 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const next = rewards.find(entry => !available(entry));
     const reward = next && { name: t(next[1]), count: rewardProgress(achievements, next[2]).count,
       goal: next[2].goal, wins: next[2].metric === 'wins' };
-    GamesChestProgressBar(prefs.language, statisticsReset.count('wins', achievements.wins.size), reward, () => {
-      const snapshot = currentStatistics();
-      const totals = Object.fromEntries(statisticKeys.map(key => [key, statisticsReset.count(key, snapshot[key])]));
-      const copy = backupCopy();
-      renderLevelStatistics({ ...snapshot, ...totals });
-      $('progress-level-wins').setAttribute('aria-label', copy[9]);
-      $('progress-level-losses').setAttribute('aria-label', copy[10]);
-      $('progress-level-draws').setAttribute('aria-label', backupExtra()[1]);
-      return [[null, totals.finished], [copy[9], totals.wins], [copy[10], totals.losses], [backupExtra()[1], totals.draws]];
+    paintProgressOverview({
+      language: prefs.language,
+      primary: { kind: 'wins', count: statisticsReset.count('wins', achievements.wins.size) },
+      rewards: {
+        unlocked: rewards.filter(available).length, total: rewards.length,
+        next: reward && { ...reward, detail: reward.wins ? backupCopy()[9] : backupExtra()[0] }
+      },
+      metrics: () => {
+        const snapshot = currentStatistics();
+        const totals = Object.fromEntries(statisticKeys.map(key => [key, statisticsReset.count(key, snapshot[key])]));
+        const copy = backupCopy();
+        renderLevelStatistics({ ...snapshot, ...totals });
+        $('progress-level-wins').setAttribute('aria-label', copy[9]);
+        $('progress-level-losses').setAttribute('aria-label', copy[10]);
+        $('progress-level-draws').setAttribute('aria-label', backupExtra()[1]);
+        return [[null, totals.finished], [copy[9], totals.wins], [copy[10], totals.losses], [backupExtra()[1], totals.draws]];
+      }
     });
   }
 
