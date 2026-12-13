@@ -638,7 +638,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
         place(legal ? move : chooseMove(searchPosition, 'easy'), true);
       };
       try {
-        const worker = new Worker('computer-worker.js?v=sliding-now-1');
+        const worker = new Worker('computer-worker.js?v=1.16.3');
         computerWorker = worker;
         worker.onmessage = event => { if (computerWorker === worker) finish(event.data); };
         const fallback = () => {
