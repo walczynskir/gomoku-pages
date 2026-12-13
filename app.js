@@ -803,8 +803,13 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       difficulty.focus();
     }
   };
-  $('help-button').onclick = () => $('help').showModal();
-  $('help').addEventListener('close', () => GamesChestToolbar.focus($('help-button')));
+  const renderHelp = GamesChestHelpDialog.mount($('help'), {
+    opener: $('help-button'),
+    beforeOpen: () => {
+      renderHelp({ heading: prefs.language === 'pl' ? 'Jak grać?' : t('How to play'), closeLabel: t('Close') });
+    },
+    restoreFocus: () => GamesChestToolbar.focus($('help-button')),
+  });
   $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
   function requestNewGame(chooseSize = false, opener = $('new-game')) {
     if (restartDialog.open) return;
