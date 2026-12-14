@@ -815,7 +815,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     },
     restoreFocus: () => GamesChestToolbar.focus($('help-button')),
   });
-  $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')));
   function requestNewGame(chooseSize = false, opener = $('new-game')) {
     if (restartDialog.open) return;
     const confirmReplacement = session.started && !game.result;

@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.58.2">
 <link rel="stylesheet" href="settings.css?v=1.14.24">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css">
-<link rel="stylesheet" href="games-chest-menu.css?v=1.14.3">
-<script defer src="games-chest-menu.js?v=1.8.1" data-game="piec-w-rzedzie"></script>
+<link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css?v=0.63.0">
+<script defer src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="piec-w-rzedzie"></script>
 <script defer src="locales.js"></script>
 <script defer src="i18n.js"></script>
 <script defer src="strings.js?v=1.16.4"></script>
@@ -69,9 +69,9 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.61.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css?v=0.62.0">
 <script src="vendor/games-chest-ui/progress-overview.js?v=0.62.0"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.62.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.63.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
-<script src="vendor/games-chest-ui/dialog-window.js?v=0.62.0"></script>
+<script src="vendor/games-chest-ui/dialog-window.js?v=0.63.0"></script>
 <script src="vendor/games-chest-ui/help-dialog.js"></script>
 </head>
 <body class="gc-game-page" data-gc-page-theme data-gc-page-scroll="main">
@@ -125,7 +125,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.16.12</span>
+    <span id="footer-version" translate="no">v1.16.13</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -145,14 +145,7 @@
     </table>
   </section>
 </dialog>
-<dialog id="game-picker" aria-labelledby="game-picker-title" translate="no">
-  <div class="game-picker-header">
-    <h2 id="game-picker-title">Inne gry</h2>
-    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></form>
-  </div>
-  <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
-  <a class="all-games game-picker-link" href="https://games-chest.com/">Wszystkie gry</a>
-</dialog>
+<dialog id="game-picker" translate="no"></dialog>
 <dialog id="settings" class="shared-settings" aria-labelledby="settings-title" aria-describedby="settings-summary">
   <form method="dialog" class="settings-shell">
     <header class="settings-header">
