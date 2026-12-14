@@ -39,9 +39,8 @@ header .accessibility-controls { flex: none; }
   gap: .45em;
   min-block-size: 44px;
   padding: .4em .65em;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid;
   cursor: pointer;
 }
-#board-size-options label:has(:checked) { border-color: var(--accent); background: var(--wash); font-weight: 700; }
-#board-size-options input { margin: 0; accent-color: var(--accent); }
+#board-size-options label:has(:checked) { font-weight: 700; }
+#board-size-options input { margin: 0; }

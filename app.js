@@ -25,7 +25,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const sameDeviceTouch = matchMedia('(any-pointer: coarse)');
   const board = $('board');
   const restartDialog = $('restart');
-  const showNewGameDialog = GamesChestNewGameDialog.mount(restartDialog);
+  const showNewGameDialog = GamesChestNewGameDialog.mount(restartDialog, { sharedWindow: true });
   const boardSizeOptions = $('board-size-options');
   const boardSizeChoice = restartDialog.querySelector('form').elements['board-size'];
   const difficulty = $('difficulty');
