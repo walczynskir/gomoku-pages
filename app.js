@@ -283,6 +283,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     root.lang = prefs.language;
     root.dir = prefs.language === 'ar' ? 'rtl' : 'ltr';
     applyTheme(root, prefs.theme);
+    if (prefs.contrast) {
+      root.dataset.gcPalette = 'contrast';
+      delete root.dataset.scenicReward;
+    }
     root.toggleAttribute('data-high-contrast', prefs.contrast);
     root.toggleAttribute('data-mark-colors', prefs.markColors);
     root.dataset.textSize = prefs.large ? 'large' : 'normal';

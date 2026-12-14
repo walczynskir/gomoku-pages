@@ -20,6 +20,7 @@
   --mark-o: #ffb768;
 }
 html[data-high-contrast], [data-high-contrast] .theme-thumbnail {
+  color-scheme: light;
   --ink: #0a0a0a;
   --muted: var(--ink);
   --accent: #1b2730;
@@ -30,7 +31,8 @@ html[data-high-contrast], [data-high-contrast] .theme-thumbnail {
   --primary-bg: var(--ink);
   --primary-ink: var(--paper);
 }
-html[data-high-contrast][data-theme="night-sky"], [data-high-contrast] .theme-thumbnail[data-theme="night-sky"] {
+[data-high-contrast] .theme-thumbnail[data-theme="night-sky"] {
+  color-scheme: dark;
   --ink: #fff;
   --accent: #e5edff;
   --line: #d3dcf3;
@@ -57,7 +59,7 @@ header { justify-content: space-between }
 .text-size-control { display: flex; min-height: 44px; align-items: center; gap: 4px; font-weight: 750; white-space: nowrap }
 
 .gc-game-page { --gc-page-max-width: 62rem; --gc-page-fullscreen-inset: 8px; --gc-page-fullscreen-gap: 0px; }
-main { background: var(--bg) }
+main:not(.gc-game-page__main) { background: var(--bg) }
 .game-toolbar, .game, .credits-content { max-width: var(--board-limit); margin-inline: auto }
 .gc-game-page__main > .game { inline-size: 100%; }
 .game-toolbar, .game-tools, .board-actions { display: flex; align-items: center; gap: 6px }
