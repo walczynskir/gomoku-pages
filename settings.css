@@ -4,10 +4,5 @@
 .shared-settings .setting-caption { overflow-wrap: anywhere; }
 .shared-settings .setting-description ul { padding-inline-start: 1.3em; }
 
-#backup-confirm { width: min(36rem, calc(100% - 24px)); overflow: auto; }
-#backup-confirm .dialog-heading { align-items: start; direction: ltr; }
-#backup-confirm h2 { margin: 0; overflow-wrap: anywhere; }
-#backup-dismiss { min-width: 44px; min-height: 44px; flex: none; }
-#backup-confirm .settings-backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #backup-error { padding: 10px; background: var(--wash); border-inline-start: 4px solid var(--ink); }
 #backup-summary, #backup-config { overflow-wrap: anywhere; }

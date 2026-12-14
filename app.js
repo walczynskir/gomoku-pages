@@ -178,7 +178,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   function renderBackupConfirmation() {
     const copy = backupCopy(), extra = backupExtra(), { merged, resolved } = backupPlan(backupCandidate);
     const before = FiveProgressBackup.summary(currentProgress()), after = FiveProgressBackup.summary(merged);
-    $('backup-confirm-title').textContent = copy[5];
     $('backup-confirm-scope').textContent = copy[6];
     $('backup-config').textContent = extra[4] + ': ' + extra[5] + '. ' +
       backupCandidate.preferences.language + ' · ' + (themes.find(entry => entry[0] === backupCandidate.preferences.theme)?.[1]
@@ -203,6 +202,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     } catch { backupMessage = 13; renderBackup(); }
   };
   $('backup-import').onclick = () => $('backup-file').click();
+  const backupDialog = $('backup-confirm');
+  const openBackupConfirmation = GamesChestDialogWindow.mountConfirmation(backupDialog, {
+    beforeConfirm: restoreBackup,
+  });
   $('backup-file').onchange = async () => {
     const input = $('backup-file'), [file] = input.files; input.value = '';
     if (!file) return;
@@ -217,7 +220,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       renderBackupConfirmation();
       $('backup-error').hidden = true;
       stopComputer();
-      $('backup-confirm').showModal();
+      openBackupConfirmation({ opener: $('backup-import'), heading: backupCopy()[5], closeLabel: t('Close') });
     } catch (error) {
       if (generation === backupRead) {
         backupMessage = ({ game:9, version:10, read:11 })[error.code] ?? 8;
@@ -226,8 +229,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       }
     } finally { if (generation === backupRead) $('backup-import').disabled = false; }
   };
-  $('backup-restore').onclick = () => {
-    if (!backupCandidate) return;
+  function restoreBackup() {
+    if (!backupCandidate) return false;
     const { merged, resolved } = backupPlan(backupCandidate);
     const nextPrefs = { ...prefs, ...resolved.preferences };
     try {
@@ -235,7 +238,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       profileStorage.commit(nextPrefs, merged);
     } catch {
       $('backup-error').textContent = backupErrors()[12]; $('backup-error').hidden = false;
-      $('backup-error').scrollIntoView({ block:'nearest' }); return;
+      $('backup-error').scrollIntoView({ block:'nearest' }); return false;
     }
     Object.assign(prefs, nextPrefs);
     for (const id of Object.keys(results)) delete results[id];
@@ -245,15 +248,14 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     for (const key of ['prefs','results','achievements']) storageErrors.delete(key);
     $('storage-message').hidden = storageErrors.size === 0;
     backupMessage = 'success';
-    $('backup-confirm').close('restored');
-    applyPreferences();
-  };
-  $('backup-confirm').onclose = () => {
-    if ($('backup-confirm').open) return;
+    return true;
+  }
+  backupDialog.addEventListener('close', () => {
+    if (backupDialog.open) return;
     backupCandidate = null;
-    if ($('settings').open) $('backup-import').focus();
+    if (backupDialog.returnValue === 'confirm') applyPreferences();
     scheduleComputer();
-  };
+  });
 
   function renderSettings() {
     gameSettings.render(prefs.language);
