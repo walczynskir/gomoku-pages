@@ -63,7 +63,8 @@ main:not(.gc-game-page__main) { background: var(--bg) }
 .game-toolbar, .game, .credits-content { max-width: var(--board-limit); margin-inline: auto }
 .gc-game-page__main > .game { inline-size: 100%; }
 .game-toolbar, .game-tools, .board-actions { display: flex; align-items: center; gap: 6px }
-.game-toolbar { justify-content: space-between; margin-block-end: 10px }
+.game-toolbar { justify-content: space-between }
+:where([data-gc-page-fullscreen]) .game-toolbar { margin-block-end: 10px }
 .game-tools { justify-content: flex-end }
 #status { font-weight: 700; margin: 8px 0 0 }
 #touch-move-hint { display: none; font-size: .875em; font-weight: 400 }
