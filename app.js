@@ -1,4 +1,4 @@
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.31.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -795,6 +795,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   undoButton.onclick = () => navigateHistory(true);
   redoButton.onclick = () => navigateHistory(false);
   const gameSettings = mountSettingsDialog($('settings'), {
+    sharedWindow: true,
     opener: $('settings-button'),
     restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
     onOpen: renderSettings,
