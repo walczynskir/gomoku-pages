@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.67.2",
-  "revision": "c7a8dfce64a892c4f8326dd41958a5583fcc32cf",
+  "version": "0.69.4",
+  "revision": "473e0db3c6fbc9fd06a02646983aaf5a6e9997e8",
   "game": "gomoku",
   "modules": [
     "backup",
@@ -73,9 +73,9 @@
     "shared-progress-backup.js": "bdf791438679efd5cd305d74f8995401dcabc6db1f32fe66d0305774c1535402",
     "shared-settings.css": "de5c3ac46a5ee3f3d6a8cd03ab1b32da865f089f6785eb1a64755d073ac94d29",
     "shared-settings.js": "e5907a492a2f3724da1d13d315ba6a0bf25a0a19a4f4bb9a04ab1cc6b96558dc",
-    "shared-theme-components.css": "d9233ba2e4dc9302e2331131298abf2ba4987000e2be03cc9a06719cea511f0b",
-    "shared-theme-gallery.css": "0acf4eda24299a00a6c31e07b929ae4ef1de78a0dce7fc7045607c3060cf809e",
-    "shared-theme-gallery.js": "1cbe070bc8e7df4213668585ffc2899e90bc501065e047c63c1f069014399748",
+    "shared-theme-components.css": "4760f5af1f56c4e7b519a94e1af3c040084505bdbb4a32074f9eb661199e0dd9",
+    "shared-theme-gallery.css": "aa5abae013eb1c9b9b0091e53553303d7868d55da4fda65dba83cd4e415aa052",
+    "shared-theme-gallery.js": "8673eb6b64408fa7c9aba179599cc5dfc57e5bf4971dcf15ac499908276f0364",
     "shared-victory.css": "374f79ff3eaac0af819afe540939c22560d75a5553671aaca34e3f03952c4934",
     "shared-victory.js": "866fcc01a2966688ef3386585411b42203af4f202f5d76f1e3f3fdc9431ffba4",
     "shared-welcome.css": "71f1022b61d38025e87dceed2397279bf197b774915590c36362e9456c835c2e",

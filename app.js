@@ -325,11 +325,9 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       '...O.X.'
     ];
     const thumbnail = document.createElement('span');
-    thumbnail.className = 'theme-thumbnail';
+    thumbnail.className = 'theme-thumbnail gc-theme-preview-scene';
+    thumbnail.inert = true;
     applyTheme(thumbnail, id);
-    const picture = catalogue.pictures[thumbnail.dataset.scenicReward];
-    if (picture) thumbnail.style.setProperty('--preview-image', `url("vendor/games-chest-ui/${picture}")`);
-    thumbnail.setAttribute('aria-hidden', 'true');
     const grid = document.createElement('span');
     grid.className = 'board-grid';
     grid.style.setProperty('--size', sample[0].length);
