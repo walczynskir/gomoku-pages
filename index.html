@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1" id="theme-palettes">
 <link rel="stylesheet" href="style.css?v=1.16.17">
 <link rel="stylesheet" href="shared-game.css?v=0.7.0">
-<link rel="stylesheet" href="toolbar.css?v=1.16.18">
+<link rel="stylesheet" href="toolbar.css?v=1.17.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="piec-w-rzedzie"></script>
 <script defer src="locales.js"></script>
 <script defer src="i18n.js"></script>
-<script defer src="strings.js?v=1.16.4"></script>
+<script defer src="strings.js?v=1.17.0"></script>
 <script defer src="settings-strings.js?v=1.12.16"></script>
 <script defer src="vendor/games-chest-ui/shared-victory.js"></script>
 <script defer src="engine.js?v=sliding-now-1"></script>
@@ -39,14 +39,14 @@
 <script defer src="vendor/games-chest-ui/shared-preferences.js"></script>
 <script defer src="vendor/games-chest-ui/shared-progress-backup.js"></script>
 <script defer src="progress-backup.js?v=1.12.0"></script>
-<script defer src="profile-storage.js?v=0.9.0"></script>
+<script defer src="profile-storage.js?v=1.17.0"></script>
 <script defer src="preferences-strings.js?v=1.12.16"></script>
 <script defer src="backup-strings.js?v=1.12.16"></script>
 
 <script defer src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script><script src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="app.js?v=1.16.17"></script>
+<script type="module" src="app.js?v=1.17.0"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="gomoku.walczynskir.chatgpt.site,gomoku.games-chest.com" data-tag="piec-w-rzedzie"></script>
 <link rel="stylesheet" href="progress-bar.css?v=1.16.0">
 
@@ -125,7 +125,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.16.18</span>
+    <span id="footer-version" translate="no">v1.17.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -155,9 +155,6 @@
     <div class="settings-body">
       <div id="settings-save-error" class="settings-save-error" role="alert" hidden><p data-setting="error"></p><button type="button" id="settings-retry" data-setting="retry" class="gc-dialog-button"></button></div>
       <fieldset class="settings-section"><legend data-setting="rules"></legend>
-<div class="setting-item"><div class="setting-row"><label for="difficulty"><span class="setting-caption"><span data-t="difficulty"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="difficulty-info" aria-expanded="false" aria-controls="difficulty-description" data-option="difficulty">ⓘ</button></div><div class="setting-select"><select id="difficulty"><option value="easy" data-t="easy"></option><option value="medium" data-t="medium"></option><option value="hard" data-t="hard"></option></select></div><div id="difficulty-description" class="setting-description" hidden><p data-t="difficultyInfo"></p><ul><li data-t="easyInfo"></li><li data-t="mediumInfo"></li><li data-t="hardInfo"></li></ul></div></div>
-<div class="setting-item"><div class="setting-row"><label for="starter-rule"><span class="setting-caption"><span data-t="starterRule"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="starter-rule-info" aria-expanded="false" aria-controls="starter-rule-description" data-option="starterRule">ⓘ</button></div><div class="setting-select"><select id="starter-rule"><option value="loser" data-t="lastLoser"></option><option value="alternate" data-t="alternateStarter"></option></select></div><p id="starter-rule-description" class="setting-description" hidden data-t="starterRuleInfo"></p></div>
-<div class="setting-item"><div class="setting-row"><label for="player-mark"><span class="setting-caption"><span data-t="playerMark"></span><span class="setting-timing" data-setting="next"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="player-mark-info" aria-expanded="false" aria-controls="player-mark-description" data-option="playerMark">ⓘ</button></div><div class="setting-select"><select id="player-mark"><option value="X" data-t="markX">X</option><option value="O" data-t="markO">O</option></select></div><p id="player-mark-description" class="setting-description" hidden data-t="playerMarkInfo"></p></div>
 <div class="setting-item"><div class="setting-row"><label><input id="sliding" type="checkbox"><span class="setting-caption"><span data-t="sliding"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="sliding-info" aria-expanded="false" aria-controls="sliding-description" data-option="sliding">ⓘ</button></div><p id="sliding-description" class="setting-description" hidden data-t="slidingInfo"></p></div>
       </fieldset>
       <fieldset class="settings-section"><legend data-setting="display"></legend>
@@ -194,14 +191,42 @@
   <form method="dialog" class="gc-new-game-dialog__layout">
     <div class="gc-new-game-dialog__header"><h2 id="restart-title"></h2></div>
     <div class="gc-new-game-dialog__body">
-      <fieldset id="board-size-options" hidden>
-      <legend data-t="size"></legend>
-      <div>
-        <label><input type="radio" name="board-size" value="13"><bdi>13×13</bdi></label>
-        <label><input type="radio" name="board-size" value="15" checked><bdi>15×15</bdi></label>
+      <p id="restart-message" data-gc-dialog-warning hidden></p>
+      <div id="new-game-options" hidden>
+        <fieldset>
+          <legend data-t="size"></legend>
+          <label><input type="radio" name="size" value="13"><bdi class="gc-new-game-dialog__option">13×13</bdi></label>
+          <label><input type="radio" name="size" value="15" checked><bdi class="gc-new-game-dialog__option">15×15</bdi></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="difficulty"></legend>
+          <label><input type="radio" name="difficulty" value="easy"><span class="gc-new-game-dialog__option" data-t="easy"></span></label>
+          <label><input type="radio" name="difficulty" value="medium" checked><span class="gc-new-game-dialog__option" data-t="medium"></span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span class="gc-new-game-dialog__option" data-t="hard"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="starterRule"></legend>
+          <label><input type="radio" name="starterRule" value="loser" checked><span class="gc-new-game-dialog__option" data-t="lastLoser"></span></label>
+          <label><input type="radio" name="starterRule" value="alternate"><span class="gc-new-game-dialog__option" data-t="alternateStarter"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend data-t="playerMark"></legend>
+          <label><input type="radio" name="playerMark" value="X" checked><span class="gc-new-game-dialog__option" data-t="markX"></span></label>
+          <label><input type="radio" name="playerMark" value="O"><span class="gc-new-game-dialog__option" data-t="markO"></span></label>
+        </fieldset>
+        <details>
+          <summary data-t="newGameOptionDetails"></summary>
+          <p data-t="difficultyInfo"></p>
+          <ul>
+            <li data-t="easyInfo"></li>
+            <li data-t="mediumInfo"></li>
+            <li data-t="hardInfo"></li>
+          </ul>
+          <p data-t="starterRuleInfo"></p>
+          <p data-t="playerMarkInfo"></p>
+        </details>
       </div>
-    </fieldset>
-    <p id="restart-message" data-gc-dialog-warning hidden></p>
+      <p id="new-game-error" role="alert" data-t="newGameSaveError" hidden></p>
     </div>
     <div class="gc-new-game-dialog__footer"><div class="gc-new-game-dialog__actions"><button type="button" data-gc-dialog-cancel>Anuluj</button><button value="start" class="primary" data-t="New game"></button></div></div>
   </form>

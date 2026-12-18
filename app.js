@@ -26,11 +26,9 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const board = $('board');
   const restartDialog = $('restart');
   const showNewGameDialog = GamesChestNewGameDialog.mount(restartDialog, { sharedWindow: true });
-  const boardSizeOptions = $('board-size-options');
-  const boardSizeChoice = restartDialog.querySelector('form').elements['board-size'];
-  const difficulty = $('difficulty');
-  const starterRule = $('starter-rule');
-  const playerMarkSelect = $('player-mark');
+  const restartForm = restartDialog.querySelector('form');
+  const newGameOptions = $('new-game-options');
+  const newGameError = $('new-game-error');
   const otherMark = mark => mark === 'X' ? 'O' : 'X';
   const markColors = $('mark-colors');
   const theme = $('theme');
@@ -107,11 +105,13 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   let playerMark = restored ? (savedGame.playerMark === 'O' ? 'O' : 'X') : prefs.playerMark;
   let game = restored ?? create(prefs.size, playerMark, prefs.sliding);
   let gameId = restored && typeof savedGame.id === 'string' ? savedGame.id : newId();
-  // Missing difficulty in older saves now resumes with the default computer opponent.
+  // Only older saves without a difficulty need the legacy preference as a fallback.
   let level = levels.includes(savedGame?.difficulty) && restored ? savedGame.difficulty : prefs.difficulty;
+  let starterRule = ['loser', 'alternate'].includes(savedGame?.starterRule) && restored ? savedGame.starterRule : prefs.starterRule;
+  let activeSliding = restored && typeof savedGame.activeSliding === 'boolean' ? savedGame.activeSliding : prefs.sliding;
   const results = restoreResults(read('results'));
-  let session = restoreSession(restored ? savedGame : null, game, playerMark, achievements, results, gameId);
-  let restartGameId = null;
+  let session = restoreSession(restored ? { ...savedGame, difficulty: level } : null,
+    game, playerMark, achievements, results, gameId);
   const sideOf = mark => mark === playerMark ? 'player' : 'computer';
   let lastLoserSide = null;
   if (['player', 'computer'].includes(savedGame?.lastLoserSide)) {
@@ -298,9 +298,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('contrast').setAttribute('aria-pressed', prefs.contrast);
     $('large').checked = prefs.large;
     $('language').value = prefs.language;
-    difficulty.value = prefs.difficulty;
-    starterRule.value = prefs.starterRule;
-    playerMarkSelect.value = prefs.playerMark;
     markColors.checked = prefs.markColors;
     $('sliding').checked = prefs.sliding;
     $('show-history').checked = prefs.history;
@@ -529,7 +526,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     undoButton.hidden = redoButton.hidden = !prefs.history;
     updateNewGame({
       label: prefs.language === 'pl' ? 'Nowa gra' : t('New game'),
-      optionsLabel: t('size'),
+      optionsLabel: t('newGameOptions'),
       confirmStart: session.started && !game.result
     });
     undoButton.disabled = undoFrom() < 0;
@@ -551,8 +548,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     renderBoard();
   }
 
-  function rememberUnlocked() {
-    for (const [id, , rule] of rewards) if (rewardProgress(achievements, rule).unlocked) achievements.unlockedThemes.add(id);
+  function rememberUnlocked(progress = achievements) {
+    for (const [id, , rule] of rewards) if (rewardProgress(progress, rule).unlocked) progress.unlockedThemes.add(id);
   }
 
   function recordFinished() {
@@ -612,7 +609,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     return {
       id: gameId, size: game.size, sliding: game.sliding, starter: game.starter, moves: game.moves,
       slidingMoves: game.slidingMoves, future, futureSliding, playerMark, lastLoserSide, previousLoserSide, difficulty: level,
-      started: session.started, outcome: session.outcome
+      starterRule, activeSliding, started: session.started, outcome: session.outcome
     };
   }
 
@@ -634,7 +631,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     computerTimer = setTimeout(() => {
       computerTimer = null;
       const position = game;
-      const searchPosition = { ...position, sliding: prefs.sliding };
+      const searchPosition = { ...position, sliding: activeSliding };
       const finish = move => {
         stopComputer();
         if (position !== game || !computerTurn()) return;
@@ -662,7 +659,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
 
   function place(index, byComputer = false) {
     if (computerTurn() !== byComputer) return;
-    const next = play(game, index, prefs.sliding);
+    const next = play(game, index, activeSliding);
     if (!next) return;
     if (!byComputer) {
       future = [];
@@ -692,41 +689,54 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     scheduleComputer();
   }
 
-  function start(size = prefs.size) {
-    stopComputer();
-    session.outcome = replacementOutcome(session, level);
-    rememberLoser();
-    // Persist a recoverable outcome before replacing the current game. A retry uses the same ID.
-    if (!saveGame() || !recordFinished()) {
-      renderBoard();
-      scheduleComputer();
-      return;
-    }
+  function newGameConfig(source) {
+    return { size: source.size, difficulty: source.difficulty, starterRule: source.starterRule, playerMark: source.playerMark };
+  }
+
+  function start(config) {
+    const outcome = results[gameId] ?? replacementOutcome(session, level);
+    const loser = outcome?.outcome === 'loss' ? 'player'
+      : outcome?.outcome === 'win' ? 'computer' : lastLoserSide;
     const previousStarter = sideOf(game.starter);
-    const playerStarts = prefs.starterRule === 'alternate'
+    const playerStarts = config.starterRule === 'alternate'
       ? (session.started ? previousStarter === 'computer' : previousStarter === 'player')
-      : lastLoserSide !== 'computer';
-    const next = create(size, playerStarts ? prefs.playerMark : otherMark(prefs.playerMark), prefs.sliding);
+      : loser !== 'computer';
+    const next = create(config.size, playerStarts ? config.playerMark : otherMark(config.playerMark), prefs.sliding);
     const nextId = newId();
     const snapshot = {
       id: nextId, size: next.size, sliding: next.sliding, starter: next.starter, moves: [],
-      slidingMoves: [], future: [], futureSliding: [], playerMark: prefs.playerMark, lastLoserSide, previousLoserSide: lastLoserSide,
-      difficulty: prefs.difficulty, started: false, outcome: null
+      slidingMoves: [], future: [], futureSliding: [], playerMark: config.playerMark,
+      lastLoserSide: loser, previousLoserSide: loser, difficulty: config.difficulty,
+      starterRule: config.starterRule, activeSliding: prefs.sliding, started: false, outcome: null
     };
-    if (!save('game', snapshot)) {
-      renderBoard();
-      scheduleComputer();
-      return;
+    const nextResults = outcome ? { ...results, [gameId]: outcome } : results;
+    const nextAchievements = restoreProgress(serializeProgress(achievements));
+    if (outcome && outcome.reason !== 'replaced') {
+      recordResult(nextAchievements, gameId, outcome.outcome === 'win');
+      rememberUnlocked(nextAchievements);
     }
-    if (prefs.size !== size) {
-      prefs.size = size;
-      save('prefs', prefs);
+    try {
+      profileStorage.commit({ ...prefs, ...config }, {
+        results: nextResults, achievements: serializeProgress(nextAchievements),
+        unlockedThemes: [...nextAchievements.unlockedThemes]
+      }, snapshot);
+    } catch {
+      return false;
     }
-    level = prefs.difficulty;
-    previousLoserSide = lastLoserSide;
+    stopComputer();
+    Object.assign(results, nextResults);
+    Object.assign(achievements, nextAchievements);
+    Object.assign(prefs, config);
+    for (const key of ['game', 'prefs', 'results', 'achievements']) storageErrors.delete(key);
+    $('storage-message').hidden = storageErrors.size === 0;
+    preferencesSaveFailed = false;
+    level = config.difficulty;
+    starterRule = config.starterRule;
+    activeSliding = prefs.sliding;
+    lastLoserSide = previousLoserSide = loser;
     future = [];
     futureSliding = [];
-    playerMark = prefs.playerMark;
+    playerMark = config.playerMark;
     game = next;
     gameId = nextId;
     session = { started: false, outcome: null };
@@ -735,6 +745,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     buildBoard();
     renderBoard();
     scheduleComputer();
+    return true;
   }
 
   function renderFullscreen() {
@@ -764,26 +775,15 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     applyPreferences();
   };
   const updateThemeTrigger = GamesChestThemeGallery.mountTrigger(theme, { dialog: $('gallery'), open: openGallery });
-  difficulty.onchange = () => {
-    prefs.difficulty = difficulty.value;
-    save('prefs', prefs);
-  };
-  starterRule.onchange = () => {
-    prefs.starterRule = starterRule.value;
-    save('prefs', prefs);
-  };
-  playerMarkSelect.onchange = () => {
-    prefs.playerMark = playerMarkSelect.value;
-    save('prefs', prefs);
-  };
   markColors.onchange = () => {
     prefs.markColors = markColors.checked;
     save('prefs', prefs);
     applyPreferences();
   };
   $('sliding').onchange = event => {
-    prefs.sliding = event.target.checked;
+    prefs.sliding = activeSliding = event.target.checked;
     save('prefs', prefs);
+    saveGame();
     stopComputer();
     scheduleComputer();
   };
@@ -805,7 +805,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   $('settings-retry').onclick = () => {
     if (save('prefs', prefs)) {
-      difficulty.focus();
+      $('sliding').focus();
     }
   };
   const renderHelp = GamesChestHelpDialog.mount($('help'), {
@@ -815,33 +815,40 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     },
     restoreFocus: () => GamesChestToolbar.focus($('help-button')),
   });
-  function requestNewGame(chooseSize = false, opener = $('new-game')) {
+  function requestNewGame(chooseOptions = false, opener = $('new-game')) {
     if (restartDialog.open) return;
     const confirmReplacement = session.started && !game.result;
-    if (!chooseSize && !confirmReplacement) {
-      start();
-      return;
-    }
-    restartGameId = gameId;
-    boardSizeOptions.hidden = !chooseSize;
-    boardSizeChoice.value = String(prefs.size);
+    const quickStart = !chooseOptions && !confirmReplacement;
+    const config = newGameConfig(prefs);
+    if (quickStart && start(config)) return;
+    newGameOptions.hidden = !chooseOptions;
+    newGameError.hidden = !quickStart;
+    for (const [name, value] of Object.entries(config)) restartForm.elements[name].value = String(value);
+    newGameOptions.querySelector('details').open = false;
     const warning = $('restart-message');
     warning.hidden = !confirmReplacement;
     warning.textContent = confirmReplacement ? t(session.outcome ? 'restartRecorded' : 'restartLoss') : '';
     stopComputer();
-    showNewGameDialog({ opener, initialFocus: chooseSize ? boardSizeOptions.querySelector(':checked') : undefined });
+    showNewGameDialog({ opener, initialFocus: chooseOptions ? newGameOptions.querySelector(':checked') : undefined });
+    restartDialog.querySelector('.gc-new-game-dialog__body').scrollTop = 0;
   }
   $('new-game').onclick = () => requestNewGame();
   $('new-size').onclick = () => requestNewGame(true, $('new-size'));
-  restartDialog.onclose = () => {
-    const confirmed = restartDialog.returnValue === 'start';
-    const expectedId = restartGameId;
-    restartGameId = null;
-    restartDialog.returnValue = '';
-    const size = boardSizeOptions.hidden ? prefs.size : Number(boardSizeChoice.value);
-    if (confirmed && expectedId === gameId && sizes.includes(size)) start(size);
-    else scheduleComputer();
+  restartForm.onsubmit = event => {
+    event.preventDefault();
+    if (!restartDialog.open) return;
+    const form = restartForm.elements;
+    const config = newGameOptions.hidden ? newGameConfig(prefs) : {
+      size: Number(form.size.value), difficulty: form.difficulty.value,
+      starterRule: form.starterRule.value, playerMark: form.playerMark.value
+    };
+    if (start(config)) restartDialog.close();
+    else {
+      newGameError.hidden = false;
+      newGameError.scrollIntoView({ block: 'nearest' });
+    }
   };
+  restartDialog.onclose = scheduleComputer;
   confirmMove.onclick = () => {
     if (game.result) requestNewGame(false, confirmMove);
     else place(selected);
