@@ -299,7 +299,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     $('large').checked = prefs.large;
     $('language').value = prefs.language;
     markColors.checked = prefs.markColors;
-    $('sliding').checked = prefs.sliding;
     $('show-history').checked = prefs.history;
     for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
     for (const element of document.querySelectorAll('[data-label]')) element.setAttribute('aria-label', t(element.dataset.label));
@@ -690,7 +689,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   }
 
   function newGameConfig(source) {
-    return { size: source.size, difficulty: source.difficulty, starterRule: source.starterRule, playerMark: source.playerMark };
+    return {
+      size: source.size, difficulty: source.difficulty, starterRule: source.starterRule,
+      playerMark: source.playerMark, sliding: source.sliding
+    };
   }
 
   function start(config) {
@@ -701,13 +703,13 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const playerStarts = config.starterRule === 'alternate'
       ? (session.started ? previousStarter === 'computer' : previousStarter === 'player')
       : loser !== 'computer';
-    const next = create(config.size, playerStarts ? config.playerMark : otherMark(config.playerMark), prefs.sliding);
+    const next = create(config.size, playerStarts ? config.playerMark : otherMark(config.playerMark), config.sliding);
     const nextId = newId();
     const snapshot = {
       id: nextId, size: next.size, sliding: next.sliding, starter: next.starter, moves: [],
       slidingMoves: [], future: [], futureSliding: [], playerMark: config.playerMark,
       lastLoserSide: loser, previousLoserSide: loser, difficulty: config.difficulty,
-      starterRule: config.starterRule, activeSliding: prefs.sliding, started: false, outcome: null
+      starterRule: config.starterRule, activeSliding: config.sliding, started: false, outcome: null
     };
     const nextResults = outcome ? { ...results, [gameId]: outcome } : results;
     const nextAchievements = restoreProgress(serializeProgress(achievements));
@@ -732,7 +734,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     preferencesSaveFailed = false;
     level = config.difficulty;
     starterRule = config.starterRule;
-    activeSliding = prefs.sliding;
+    activeSliding = config.sliding;
     lastLoserSide = previousLoserSide = loser;
     future = [];
     futureSliding = [];
@@ -780,13 +782,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     save('prefs', prefs);
     applyPreferences();
   };
-  $('sliding').onchange = event => {
-    prefs.sliding = activeSliding = event.target.checked;
-    save('prefs', prefs);
-    saveGame();
-    stopComputer();
-    scheduleComputer();
-  };
   $('show-history').onchange = event => {
     prefs.history = event.target.checked;
     save('prefs', prefs);
@@ -805,7 +800,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   $('settings-retry').onclick = () => {
     if (save('prefs', prefs)) {
-      $('sliding').focus();
+      markColors.focus();
     }
   };
   const renderHelp = GamesChestHelpDialog.mount($('help'), {
@@ -823,7 +818,9 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (quickStart && start(config)) return;
     newGameOptions.hidden = !chooseOptions;
     newGameError.hidden = !quickStart;
-    for (const [name, value] of Object.entries(config)) restartForm.elements[name].value = String(value);
+    const { sliding, ...choices } = config;
+    for (const [name, value] of Object.entries(choices)) restartForm.elements[name].value = String(value);
+    restartForm.elements.sliding.checked = sliding;
     newGameOptions.querySelector('details').open = false;
     const warning = $('restart-message');
     warning.hidden = !confirmReplacement;
@@ -840,7 +837,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const form = restartForm.elements;
     const config = newGameOptions.hidden ? newGameConfig(prefs) : {
       size: Number(form.size.value), difficulty: form.difficulty.value,
-      starterRule: form.starterRule.value, playerMark: form.playerMark.value
+      starterRule: form.starterRule.value, playerMark: form.playerMark.value, sliding: form.sliding.checked
     };
     if (start(config)) restartDialog.close();
     else {

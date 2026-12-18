@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1" id="theme-palettes">
 <link rel="stylesheet" href="style.css?v=1.16.17">
 <link rel="stylesheet" href="shared-game.css?v=0.7.0">
-<link rel="stylesheet" href="toolbar.css?v=1.17.0">
+<link rel="stylesheet" href="toolbar.css?v=1.18.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -29,7 +29,7 @@
 <script defer src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="piec-w-rzedzie"></script>
 <script defer src="locales.js"></script>
 <script defer src="i18n.js"></script>
-<script defer src="strings.js?v=1.17.0"></script>
+<script defer src="strings.js?v=1.18.0"></script>
 <script defer src="settings-strings.js?v=1.12.16"></script>
 <script defer src="vendor/games-chest-ui/shared-victory.js"></script>
 <script defer src="engine.js?v=sliding-now-1"></script>
@@ -46,7 +46,7 @@
 <script defer src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script><script src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="app.js?v=1.17.0"></script>
+<script type="module" src="app.js?v=1.18.0"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="gomoku.walczynskir.chatgpt.site,gomoku.games-chest.com" data-tag="piec-w-rzedzie"></script>
 <link rel="stylesheet" href="progress-bar.css?v=1.16.0">
 
@@ -125,7 +125,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.17.0</span>
+    <span id="footer-version" translate="no">v1.18.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -154,9 +154,6 @@
     </header>
     <div class="settings-body">
       <div id="settings-save-error" class="settings-save-error" role="alert" hidden><p data-setting="error"></p><button type="button" id="settings-retry" data-setting="retry" class="gc-dialog-button"></button></div>
-      <fieldset class="settings-section"><legend data-setting="rules"></legend>
-<div class="setting-item"><div class="setting-row"><label><input id="sliding" type="checkbox"><span class="setting-caption"><span data-t="sliding"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="sliding-info" aria-expanded="false" aria-controls="sliding-description" data-option="sliding">ⓘ</button></div><p id="sliding-description" class="setting-description" hidden data-t="slidingInfo"></p></div>
-      </fieldset>
       <fieldset class="settings-section"><legend data-setting="display"></legend>
 <div class="setting-item"><div class="setting-row"><label><input id="mark-colors" type="checkbox"><span class="setting-caption"><span data-t="markColors"></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="mark-colors-info" aria-expanded="false" aria-controls="mark-colors-description" data-option="markColors">ⓘ</button></div><p id="mark-colors-description" class="setting-description" hidden data-t="markColorsInfo"></p></div>
 <div class="setting-item" data-gc-settings-undo><div class="setting-row"><label><input id="show-history" type="checkbox"><span class="setting-caption"><span data-t="historyOption" data-gc-settings-undo-label></span><span class="setting-timing" data-setting="now"></span></span></label><button type="button" class="setting-info gc-dialog-button" id="show-history-info" aria-expanded="false" aria-controls="show-history-description" data-option="historyOption">ⓘ</button></div><p id="show-history-description" class="setting-description" hidden data-t="historyInfo"></p></div>
@@ -214,6 +211,10 @@
           <label><input type="radio" name="playerMark" value="X" checked><span class="gc-new-game-dialog__option" data-t="markX"></span></label>
           <label><input type="radio" name="playerMark" value="O"><span class="gc-new-game-dialog__option" data-t="markO"></span></label>
         </fieldset>
+        <label class="setting-toggle">
+          <input type="checkbox" name="sliding" aria-describedby="sliding-description">
+          <span data-t="sliding"></span>
+        </label>
         <details>
           <summary data-t="newGameOptionDetails"></summary>
           <p data-t="difficultyInfo"></p>
@@ -224,6 +225,7 @@
           </ul>
           <p data-t="starterRuleInfo"></p>
           <p data-t="playerMarkInfo"></p>
+          <p id="sliding-description" data-t="slidingInfo"></p>
         </details>
       </div>
       <p id="new-game-error" role="alert" data-t="newGameSaveError" hidden></p>

@@ -37,7 +37,8 @@ header .accessibility-controls { flex: none; }
   border: 0;
 }
 #new-game-options legend { font-weight: 700; margin-block-end: 6px; }
-#new-game-options label { position: relative; flex: 1 1 0; min-inline-size: min-content; cursor: pointer; }
+#new-game-options fieldset label { position: relative; flex: 1 1 0; min-inline-size: min-content; cursor: pointer; }
+#new-game-options input[type="checkbox"] { accent-color: var(--gc-dialog-button-primary); }
 #new-game-options .gc-new-game-dialog__option {
   display: grid;
   place-items: center;
