@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.95.0",
-  "revision": "38cd8d1b838cab58dad4d4c56b7c7bcb7d5e7b78",
+  "version": "0.95.2",
+  "revision": "55d1ff9ea81d52e06b0a2f2e3aadd63f13bec4be",
   "game": "gomoku",
   "modules": [
     "backup",
@@ -93,7 +93,7 @@
     "level-slider.js": "9d7a03bf2bdec2b4f8767e628a74efab2ff4951680cb894db667fae6e0899c99",
     "new-game-dialog.css": "e07f5bfa88bf746557f56aa221109e81f0ea1afba5bb8eb5606082ec014d9ff7",
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
-    "dialog-buttons.css": "8c9816a41e11e803a64366bb752da2ac8ed0ab870e1deb8b17d47dbed49bc6a6",
+    "dialog-buttons.css": "664ea13680bf2cee35327d862855db61cbbcbe5b6a18af9533d238e35cbe9368",
     "game-page.js": "d5a8f0eb57fa63750a7dc5c5aff4f283fae5b3dc384fb49db78357e3871a546e",
     "game-page.css": "838e8abdf75c65f91ec18fd71468c4aa56247a0f02ad58dfee423aa50e4a4a4d",
     "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
