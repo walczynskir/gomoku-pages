@@ -810,6 +810,19 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     },
     restoreFocus: () => GamesChestToolbar.focus($('help-button')),
   });
+  const difficultySlider = GamesChestLevelSlider.mount($('difficulty-field'), { id: 'difficulty' });
+  function difficultyHelp() {
+    const help = document.createElement('div');
+    help.textContent = t('difficultyInfo');
+    const list = document.createElement('ul');
+    for (const value of levels) {
+      const item = document.createElement('li');
+      item.textContent = t(value + 'Info');
+      list.append(item);
+    }
+    help.append(list);
+    return help;
+  }
   function requestNewGame(chooseOptions = false, opener = $('new-game')) {
     if (restartDialog.open) return;
     const confirmReplacement = session.started && !game.result;
@@ -818,7 +831,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (quickStart && start(config)) return;
     newGameOptions.hidden = !chooseOptions;
     newGameError.hidden = !quickStart;
-    const { sliding, ...choices } = config;
+    const { sliding, difficulty, ...choices } = config;
+    difficultySlider.set({
+      label: t('difficulty'), value: difficulty, help: difficultyHelp(), helpLabel: t('newGameOptionDetails'),
+      levels: levels.map(value => ({ value, label: t(value) }))
+    });
     for (const [name, value] of Object.entries(choices)) restartForm.elements[name].value = String(value);
     restartForm.elements.sliding.checked = sliding;
     newGameOptions.querySelector('details').open = false;
@@ -836,7 +853,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (!restartDialog.open) return;
     const form = restartForm.elements;
     const config = newGameOptions.hidden ? newGameConfig(prefs) : {
-      size: Number(form.size.value), difficulty: form.difficulty.value,
+      size: Number(form.size.value), difficulty: difficultySlider.value,
       starterRule: form.starterRule.value, playerMark: form.playerMark.value, sliding: form.sliding.checked
     };
     if (start(config)) restartDialog.close();

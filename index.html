@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="shared-game.css?v=0.7.0">
 <link rel="stylesheet" href="toolbar.css?v=1.18.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
+<link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=0.95.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.65.1">
@@ -46,7 +47,8 @@
 <script defer src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script><script src="vendor/games-chest-ui/new-game-button.js?v=0.11.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script>
 <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
-<script type="module" src="app.js?v=1.18.0"></script>
+<script defer src="vendor/games-chest-ui/level-slider.js?v=0.95.0"></script>
+<script type="module" src="app.js?v=1.19.0"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2" data-domains="gomoku.walczynskir.chatgpt.site,gomoku.games-chest.com" data-tag="piec-w-rzedzie"></script>
 <link rel="stylesheet" href="progress-bar.css?v=1.16.0">
 
@@ -125,7 +127,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.18.0</span>
+    <span id="footer-version" translate="no">v1.19.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -195,12 +197,7 @@
           <label><input type="radio" name="size" value="13"><bdi class="gc-new-game-dialog__option">13×13</bdi></label>
           <label><input type="radio" name="size" value="15" checked><bdi class="gc-new-game-dialog__option">15×15</bdi></label>
         </fieldset>
-        <fieldset>
-          <legend data-t="difficulty"></legend>
-          <label><input type="radio" name="difficulty" value="easy"><span class="gc-new-game-dialog__option" data-t="easy"></span></label>
-          <label><input type="radio" name="difficulty" value="medium" checked><span class="gc-new-game-dialog__option" data-t="medium"></span></label>
-          <label><input type="radio" name="difficulty" value="hard"><span class="gc-new-game-dialog__option" data-t="hard"></span></label>
-        </fieldset>
+        <div id="difficulty-field"></div>
         <fieldset>
           <legend data-t="starterRule"></legend>
           <label><input type="radio" name="starterRule" value="loser" checked><span class="gc-new-game-dialog__option" data-t="lastLoser"></span></label>
@@ -217,12 +214,6 @@
         </label>
         <details>
           <summary data-t="newGameOptionDetails"></summary>
-          <p data-t="difficultyInfo"></p>
-          <ul>
-            <li data-t="easyInfo"></li>
-            <li data-t="mediumInfo"></li>
-            <li data-t="hardInfo"></li>
-          </ul>
           <p data-t="starterRuleInfo"></p>
           <p data-t="playerMarkInfo"></p>
           <p id="sliding-description" data-t="slidingInfo"></p>
