@@ -1,3 +1,4 @@
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 (() => {
   'use strict';
@@ -871,29 +872,14 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const outsideGame = document.querySelectorAll('body > header, body > footer');
   function setFullscreen(active) {
     gameArea.classList.toggle('game-fullscreen', active);
-    document.body.toggleAttribute('data-gc-page-fullscreen', active);
     for (const element of outsideGame) element.inert = active;
     renderFullscreen();
   }
-  $('fullscreen').onclick = async () => {
-    if (gameArea.classList.contains('game-fullscreen')) {
-      if (document.fullscreenElement === gameArea) await document.exitFullscreen();
-      setFullscreen(false);
-      return;
-    }
-    setFullscreen(true);
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
-    if (document.fullscreenEnabled && gameArea.requestFullscreen) {
-      try { await gameArea.requestFullscreen(); } catch { /* Keep the expanded in-page layout. */ }
-    }
-  };
-  document.addEventListener('fullscreenchange', () => {
-    setFullscreen(document.fullscreenElement === gameArea);
-  });
+  bindGamePageFullscreen(document.body, { onChange: setFullscreen });
   window.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !event.defaultPrevented && !document.fullscreenElement &&
         gameArea.classList.contains('game-fullscreen') && !document.querySelector('dialog[open]')) {
-      setFullscreen(false);
+      $('fullscreen').click();
       GamesChestToolbar.focus($('fullscreen'));
     }
   });
