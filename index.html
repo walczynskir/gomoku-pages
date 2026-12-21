@@ -127,7 +127,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.20.1</span>
+    <span id="footer-version" translate="no">v1.20.2</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -199,25 +199,24 @@
         </fieldset>
         <div id="difficulty-field"></div>
         <fieldset>
-          <legend data-t="starterRule"></legend>
+          <legend><span data-gc-info-for="starterRule-description"><span data-t="starterRule"></span></span></legend>
+          <p id="starterRule-description" class="setting-description" data-t="starterRuleInfo" hidden></p>
           <label><input type="radio" name="starterRule" value="loser" checked><span class="gc-new-game-dialog__option" data-t="lastLoser"></span></label>
           <label><input type="radio" name="starterRule" value="alternate"><span class="gc-new-game-dialog__option" data-t="alternateStarter"></span></label>
         </fieldset>
         <fieldset>
-          <legend data-t="playerMark"></legend>
+          <legend><span data-gc-info-for="playerMark-description"><span data-t="playerMark"></span></span></legend>
+          <p id="playerMark-description" class="setting-description" data-t="playerMarkInfo" hidden></p>
           <label><input type="radio" name="playerMark" value="X" checked><span class="gc-new-game-dialog__option" data-t="markX"></span></label>
           <label><input type="radio" name="playerMark" value="O"><span class="gc-new-game-dialog__option" data-t="markO"></span></label>
         </fieldset>
-        <label class="setting-toggle">
-          <input type="checkbox" name="sliding" aria-describedby="sliding-description">
-          <span data-t="sliding"></span>
-        </label>
-        <details>
-          <summary data-t="newGameOptionDetails"></summary>
-          <p data-t="starterRuleInfo"></p>
-          <p data-t="playerMarkInfo"></p>
-          <p id="sliding-description" data-t="slidingInfo"></p>
-        </details>
+        <div data-gc-info-for="sliding-description">
+          <label class="setting-toggle">
+            <input type="checkbox" name="sliding">
+            <span data-t="sliding"></span>
+          </label>
+        </div>
+        <p id="sliding-description" class="setting-description" data-t="slidingInfo" hidden></p>
       </div>
       <p id="new-game-error" role="alert" data-t="newGameSaveError" hidden></p>
     </div>

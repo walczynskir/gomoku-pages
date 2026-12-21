@@ -1,5 +1,5 @@
 import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -790,6 +790,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   undoButton.onclick = () => navigateHistory(true);
   redoButton.onclick = () => navigateHistory(false);
+  bindSettingsInfo($('restart'));
   const gameSettings = mountSettingsDialog($('settings'), {
     sharedWindow: true,
     opener: $('settings-button'),
@@ -839,7 +840,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     });
     for (const [name, value] of Object.entries(choices)) restartForm.elements[name].value = String(value);
     restartForm.elements.sliding.checked = sliding;
-    newGameOptions.querySelector('details').open = false;
     const warning = $('restart-message');
     warning.hidden = !confirmReplacement;
     warning.textContent = confirmReplacement ? t(session.outcome ? 'restartRecorded' : 'restartLoss') : '';
