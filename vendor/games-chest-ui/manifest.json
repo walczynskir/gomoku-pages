@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.99.0",
-  "revision": "0ecb3e3dd8f7511f0788e1d136b0b85d65562dcf",
+  "version": "0.110.2",
+  "revision": "938ef07519f7295aeaa93f2b65420fec2b7bd3e9",
   "game": "gomoku",
   "modules": [
     "backup",
@@ -35,6 +35,7 @@
     "beach.webp": "8c8d880108cc48b19247954b735eaec5c45e875fa2b0db5e867ec5a62f5ac17c",
     "copper-portrait.webp": "b9c8662aae880d03834a2932568300648b25d01db44434848f12d4761562876d",
     "copper-table.webp": "164b006376b500f26c30eeaca14c4e4883c5dd9a28ffb8788b930df959ebfe76",
+    "pwa-manifest.js": "41dfee956e112cb4f4f285d8880963374b43308b876bf5e5b2eef0a1f9a980d0",
     "game-install.js": "f69cf236d239d4bb676529f36f11a8ceaccd6bdfed5cf19ca879cf9887f77548",
     "game-update.js": "7fa64f9d979167b70ddd3662d4f3bed22f47b45cb5e604681c949001103b2149",
     "game-update.css": "c11b3ef2c12b249af914e43296ad7edf2549643a1d2c67e3a3ae7e7ec03c1c85",
@@ -72,8 +73,8 @@
     "language-flags.png": "191ce25120ed6cd0a7d3763b59b66a5e13d89c09a1f01c6dc95e299ddad163b1",
     "shared-preferences.js": "b504d71c2071ccc005cf80adaabc0ab4ac3bc21f34b623a1aa6b3daf0a855550",
     "shared-progress-backup.js": "bdf791438679efd5cd305d74f8995401dcabc6db1f32fe66d0305774c1535402",
-    "shared-settings.css": "8feed31463d97eef9376095096058a9fea27eb36fe362bafd138068d6a533bfd",
-    "shared-settings.js": "e2bd1b72ddf462bc6813812e3ff08d404f933df2ac4656d2bb34a8cda3fc3c77",
+    "shared-settings.css": "0ac4af1553c9f81cd1ae111c8e586ff845e8c431f5d3cdc8c4ac454d10acd8e3",
+    "shared-settings.js": "3adf1ba2ec4f48d59adadba1a353cb1df1c6c4f3f9cd073f90ea14d036e21219",
     "shared-theme-components.css": "62b4bfd8da00ea10edc7087454a7e45512be3b9190a80cdbc1bdaec1ba5b654f",
     "shared-theme-gallery.css": "aa5abae013eb1c9b9b0091e53553303d7868d55da4fda65dba83cd4e415aa052",
     "shared-theme-gallery.js": "8673eb6b64408fa7c9aba179599cc5dfc57e5bf4971dcf15ac499908276f0364",
@@ -95,7 +96,7 @@
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
     "dialog-buttons.css": "664ea13680bf2cee35327d862855db61cbbcbe5b6a18af9533d238e35cbe9368",
     "game-page.js": "3a7037830d94c5a613f1eef10706054e82fbad53ed2c9e28f80486c14e3595e6",
-    "game-page.css": "9648dc299f3f016728dc4c392671be29685640de456f7aeb8e815c6d474ae1eb",
+    "game-page.css": "cefa645af6f93b0b2bf24f0ca0d569d2ffa6b513be110d45940febc6b4b839e0",
     "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
     "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
     "credits-notices.js": "1daba4840f5dc08c7f53eac3e27e8e38dedf3b865d6f28a63103cf7043b10545"
