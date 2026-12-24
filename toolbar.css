@@ -3,9 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 8;
-  background: var(--bg);
   box-sizing: border-box;
-  padding-block: 8px;
   width: 100%;
   margin-inline: 0;
 }
