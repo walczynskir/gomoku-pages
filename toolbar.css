@@ -1,5 +1,5 @@
 #game-area .game-toolbar button:disabled { opacity: .45; }
-#game-area.game-fullscreen .game-toolbar {
+:where(.gc-game-page:not([data-gc-toolbar-floating])) #game-area.game-fullscreen .game-toolbar {
   position: sticky;
   top: 0;
   z-index: 8;
@@ -9,9 +9,9 @@
   width: 100%;
   margin-inline: 0;
 }
-#game-area.game-fullscreen .game-toolbar { max-width: var(--board-limit); justify-content: space-between; }
+:where(.gc-game-page:not([data-gc-toolbar-floating])) #game-area.game-fullscreen .game-toolbar { max-width: var(--board-limit); justify-content: space-between; }
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
-  #game-area.game-fullscreen .game-toolbar {
+  :where(.gc-game-page:not([data-gc-toolbar-floating])) #game-area.game-fullscreen .game-toolbar {
     padding-block: 0;
     margin: 0 auto 6px;
   }
