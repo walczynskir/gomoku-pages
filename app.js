@@ -491,7 +491,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
 
   function renderProgress() {
     const next = rewards.find(entry => !available(entry));
-    const reward = next && { name: t(next[1]), count: rewardProgress(achievements, next[2]).count,
+    const reward = next && { name: themeLabel(next[0]), count: rewardProgress(achievements, next[2]).count,
       goal: next[2].goal, wins: next[2].metric === 'wins' };
     paintProgressOverview({
       language: prefs.language,
