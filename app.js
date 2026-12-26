@@ -1,5 +1,5 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.29.0-110a0cbdd4ea';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.29.0-110a0cbdd4ea';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.31.0-b7191fcdcd10';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.31.0-b7191fcdcd10';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
