@@ -1,5 +1,5 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.38.0-8b713c00dcc4';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.38.0-8b713c00dcc4';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.47.0-f63d7ffc3d5a';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.47.0-f63d7ffc3d5a';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -670,7 +670,9 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   }
 
   function updatePosition(next) {
+    const firstFinish = !session.outcome && next.result;
     game = next;
+    if (firstFinish) window.GamesChestCoins?.submit(gameId, {result:'natural',won:game.result===playerMark});
     session.outcome ??= naturalOutcome(game, playerMark, level);
     rememberLoser();
     if (game.shift?.some(Boolean) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -891,4 +893,21 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   buildBoard();
   applyPreferences();
   scheduleComputer();
+
+  window.GamesChestCoins?.configure({
+    sky() {
+      const entry = themes.find(item=>item[0]==='night-sky');
+      const rule = entry[2];
+      return {available:available(entry),reward:{goal:rule.goal,count:rewardProgress(achievements,rule).count,
+        description:t(rule.metric==='wins'?'rewardWins':'rewardFinished')}};
+    },
+    saved:()=>read('achievements')?.unlockedThemes?.includes('night-sky'),
+    grant() {
+      if (!achievements.unlockedThemes.has('night-sky')) {
+        achievements.unlockedThemes.add('night-sky');
+        save('achievements',serializeProgress(achievements));
+      }
+    },
+    use:()=>chooseTheme('night-sky')
+  });
 })();
